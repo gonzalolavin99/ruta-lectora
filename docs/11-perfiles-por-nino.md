@@ -41,7 +41,14 @@ guarda por curso.
 - Si se borra la app o los datos de Safari, se pierden los perfiles. No hay respaldo.
 - Cada aparato tiene sus propios perfiles (el iPad y el Mac no se comparten).
 
-## Para confirmar con Fran [CONFIRMAR]
+## Respuestas de Fran (vía Gonzalo, 13 dic 2026)
+
+- ✅ El progreso (nivel, estrellas, disfraces, medallas) sigue entre sesiones.
+- ✅ Por ahora no se guarda historial de aciertos por fecha; le parece bien así "por mientras".
+- ✅ 12 animalitos y apodo de máx. 14 letras: quedan así.
+- ✅ Se guarda el resultado completo de 🧭 Ubicar nivel (docs/08) y se ve en Ajustes.
+
+## Lo que se le preguntó
 
 - **¿El progreso debe seguir entre sesiones?** Hoy nivel, estrellas, disfraces y medallas continúan. Otra opción:
   que se reinicie cada día y solo se guarden las medallas.

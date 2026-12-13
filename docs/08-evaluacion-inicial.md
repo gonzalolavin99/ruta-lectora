@@ -1,7 +1,7 @@
 # Evaluación inicial de ubicación (Fase 5)
 
 > Hecha en dic 2026. Sirve para saber **con qué contenido partir** con un niño nuevo, sin adivinar.
-> Los puntos marcados **[CONFIRMAR]** son decisiones clínicas que tomé yo y que Fran debe revisar.
+> Fran revisó las dudas (respuestas vía Gonzalo, 13 dic 2026): ver "Respuestas de Fran" al final.
 
 ---
 
@@ -15,7 +15,7 @@
    ("Lee la palabra" → juegos). También se puede **"Elegir otro"**.
 6. Con **Terminar** se puede cortar antes: la app sugiere un nivel con lo que alcanzó a ver.
 
-El niño **no ve si acertó o no** (no hay colores de correcto/incorrecto), para que no se desanime. **[CONFIRMAR]**
+El niño **no ve si acertó o no** (no hay colores de correcto/incorrecto), para que no se desanime. ✅ Fran
 
 ## Cómo decide el nivel (la "escalera")
 
@@ -31,19 +31,22 @@ Usa los mismos 11 bancos de la app, de fácil a difícil:
 | 9 · 10 | Diptongos: palabras · pseudopalabras |
 | 11 | Largas (palabras infrecuentes) |
 
-- **Punto de partida según el curso:** 1° → nivel 1 · 2° → nivel 3 · 3° → nivel 5 · 4° a 6° → nivel 7. **[CONFIRMAR]**
-- Cada nivel se prueba con **hasta 5 palabras al azar** de su banco (nunca se repite una palabra). **[CONFIRMAR]**
-- **4 bien → nivel logrado** y se sube al siguiente. **[CONFIRMAR]** (es el mismo 80 % de la regla adaptativa)
-- **2 errores → nivel por trabajar** (ya no puede llegar a 4 de 5), y si no se sabe nada del nivel de abajo, se baja uno.
-  Por eso cada nivel toma entre 2 y 5 palabras.
+- **Punto de partida según el curso:** 1° → nivel 1 · 2° → nivel 3 · 3° → nivel 5 · 4° a 6° → nivel 7. ✅ Fran
+- Cada nivel se prueba con **hasta 10 palabras al azar** de su banco (nunca se repite una palabra). ✅ Fran
+- **8 bien → nivel logrado** y se sube al siguiente (es el mismo 80 % de la regla adaptativa). ✅ Fran
+- **3 errores → nivel por trabajar** (ya no puede llegar a 8 de 10), y si no se sabe nada del nivel de abajo, se baja uno.
+  Por eso cada nivel toma entre 3 y 10 palabras. Si un banco tiene menos de 10 palabras para ese curso, se usa el mismo 80 %.
 - Termina en el **primer nivel por trabajar cuyo nivel anterior está logrado** (o en el nivel 1). Ese es el sugerido.
 - Si logra hasta el nivel 11, sugiere el 11 y avisa "Leyó bien hasta el último nivel".
-- Las **pseudopalabras** están dentro de la escalera, intercaladas: así se ve si decodifica de verdad o reconoce palabras conocidas. **[CONFIRMAR]**
+- Las **pseudopalabras** están dentro de la escalera, intercaladas: así se ve si decodifica de verdad o reconoce palabras conocidas. ✅ Fran
 
-Ejemplo (4° básico): parte en *Trabadas · palabras* (nivel 7). Lee 4 bien → prueba *Trabadas · pseudopalabras* (8).
-Se equivoca en 2 → **sugerido: Trabadas · pseudopalabras**. En total, entre 6 y 10 palabras.
+- Durante la evaluación **los colores de p, b y d van apagados**, aunque estén prendidos en Ajustes, para que la lectura
+  sea "neutra". Al volver a los juegos siguen como diga Ajustes. ✅ Fran
 
-Peor caso: unas 35 palabras (si parte en el 7 y tiene que bajar hasta el 1). Lo normal son 2 a 4 minutos.
+Ejemplo (4° básico): parte en *Trabadas · palabras* (nivel 7). Lee 8 bien → prueba *Trabadas · pseudopalabras* (8).
+Se equivoca en 3 → **sugerido: Trabadas · pseudopalabras**. En total, entre 11 y 20 palabras.
+
+Lo normal son 15 a 25 palabras, unos 3 a 6 minutos (más si tiene que bajar varios niveles).
 
 ## Qué muestra al final
 
@@ -54,22 +57,32 @@ Peor caso: unas 35 palabras (si parte en el 7 y tiene que bajar hasta el 1). Lo 
 
 ## Lo que no hace
 
-- **No guarda nada.** Como Fran sacó los perfiles, el resultado sirve para la sesión de ese momento. Al salir se pierde.
 - No hay audio ni grabación.
 
-## Para confirmar con Fran
+## Dónde queda el resultado
 
-1. **[CONFIRMAR]** Punto de partida por curso (1°→1, 2°→3, 3°→5, 4° a 6°→7).
-2. **[CONFIRMAR]** 5 palabras por nivel y 4 bien para pasar (2 errores lo dejan "por trabajar").
-3. **[CONFIRMAR]** ¿Las pseudopalabras van en la escalera, o la evaluación debe usar solo palabras reales?
-4. **[CONFIRMAR]** ¿Los colores de p/b/d se muestran durante la evaluación? Hoy siguen lo que diga Ajustes;
-   para una evaluación más "neutra" podrían apagarse solo aquí.
-5. **[CONFIRMAR]** Que el niño no vea si acertó.
-6. **[CONFIRMAR]** ¿Quiere guardar el resultado? Requiere volver a tener perfiles (Fran lo pidió en su nota del 13 dic).
-7. **[CONFIRMAR]** ¿Cuenta como error una autocorrección (lee mal y se corrige solo)? Hoy lo decide Fran al marcar.
+- **Con perfil** ("¿Quién juega?"): se guarda en el perfil del niño el nivel sugerido, la fecha y el detalle de cada nivel
+  (bien / total, tiempo promedio y palabras con error). La pantalla final dice "Guardado en el perfil de …".
+  Se ve en **⚙️ Ajustes → Niños en este aparato**: tocar la línea 🧭 para abrir el detalle. Se guarda solo la última
+  evaluación (la nueva reemplaza a la anterior). ✅ Fran
+- **Sin perfil**: no se guarda; la pantalla final lo dice.
+
+## Respuestas de Fran (vía Gonzalo, 13 dic 2026)
+
+1. ✅ Punto de partida por curso (1°→1, 2°→3, 3°→5, 4° a 6°→7): queda así.
+2. ✅ **10 palabras por nivel** (antes 5). Se mantiene el 80 %: 8 bien para pasar, 3 errores lo dejan "por trabajar".
+3. ✅ Las pseudopalabras siguen dentro de la escalera.
+4. ✅ **Colores de p/b/d apagados solo en la evaluación.**
+5. ✅ El niño no ve si acertó.
+6. ✅ **Sí guardar el resultado** en el perfil del niño.
+7. ✅ La autocorrección la sigue decidiendo Fran al marcar ✓ o ✗ (la app no cambia nada).
+
+Fran dijo que esto es "por mientras": si al usarla quiere otra cosa, se ajusta.
 
 ## Código
 
 - `src/engine/ubicacion.ts` — la escalera (sin pantallas), con pruebas en `ubicacion.test.ts`.
 - `src/sesion/EvaluacionUbicacion.tsx` — la pantalla. En desarrollo se puede marcar con `window.__ubicacion.marcar(true)`.
 - Botón en `src/sesion/SelectorContenido.tsx`; pantalla `ubicacion` en `src/App.tsx`.
+- Resultado guardado: `guardarUbicacionNino` en `src/data/ninos.ts` (tipo `ResultadoUbicacion` en `src/data/db.ts`);
+  se muestra en `src/panel/Ajustes.tsx`.

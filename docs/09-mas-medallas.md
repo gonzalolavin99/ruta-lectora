@@ -30,13 +30,16 @@ Las ideas de docs/05 "Velocista" (subir de velocidad 3 veces) y "Sin fallar" (ro
 la primera premia la velocidad, que no depende solo del niño (la fono puede fijarla con 🔒), y la segunda castiga a
 los que más fallan. Se pueden agregar si Fran las quiere.
 
-## Para confirmar con Fran [CONFIRMAR]
+## Respuestas de Fran (vía Gonzalo, 13 dic 2026)
 
-- ¿Le gustan los nombres y los dibujos? ¿Cambiaría alguna?
-- ¿Las cantidades están bien? (nivel 3 y 5, 3 rondas del mismo juego, 8 rondas en total).
+- ✅ Nombres y dibujos: quedan así.
+- ✅ Cantidades (nivel 3 y 5, 3 rondas del mismo juego, 8 rondas en total): quedan así.
+- ✅ Las medallas se guardan en el perfil del niño (docs/11).
+
+## Ideas abiertas
+
+
 - ¿Quiere sumar "Velocista" o "Sin fallar"?
-- Cuando existan los **perfiles por niño** (siguiente pedido de la lista), ¿las medallas se guardan para siempre
-  (colección del niño) o siguen siendo solo de la sesión?
 
 ## Código
 

@@ -45,15 +45,16 @@ diptongos, "Diptongos" no tiene trabadas y "Largas" tiene 3 sílabas o más. Hay
 
 Todas las palabras nuevas llevan `"revisado": false`.
 
-## Para confirmar con Fran [CONFIRMAR]
+## Respuestas de Fran (vía Gonzalo, 13 dic 2026)
 
-- **Revisar las palabras nuevas** (sobre todo los tramos 3 y 5): ¿son conocidas para esos cursos? ¿Sobra o falta alguna?
+- ✅ 5° y 6° no ven las palabras del tramo 1: queda así.
+- ✅ CV-CV de 3 y 4 sílabas (pelota, pirámide) para los cursos mayores: quedan.
+
+## Pendiente con Fran [CONFIRMAR]
+
+- **Revisar las palabras nuevas en la app** (sobre todo los tramos 3 y 5): ¿son conocidas para esos cursos? ¿Sobra o falta alguna?
 - **Tramos de las palabras que ya estaban**: quedaron todas en tramo 1, salvo en "Largas", donde las menos comunes
   (brújula, murciélago, telescopio, araucaria…) quedaron en tramo 3.
-- **Regla de elección**: ¿le parece bien que 5° y 6° no vean las palabras del tramo 1? ¿O prefiere mezclar todo con
-  más peso en el tramo del curso?
-- **CV-CV de 3 y 4 sílabas** (pelota, pirámide) para los cursos mayores: ¿sirven para trabajar ese nivel o prefiere
-  solo palabras de 2 sílabas?
 - Las pseudopalabras nuevas se revisaron para que no sean palabras reales, pero conviene que las mire.
 
 ## Código

@@ -22,7 +22,7 @@ español simple, sin jerga. Uso clínico personal, no comercial.
 
 ## Cómo funciona hoy (oct 2026)
 
-Flujo: **¿Quién juega?** (perfil opcional) o **¿Qué curso?** (1°–6°) → **¿Qué vamos a leer?** (o **🧭 Ubicar nivel**: evaluación de ubicación, docs/08) (sílabas / palabras / pseudopalabras por
+Flujo: **¿Quién juega?** (perfil opcional) o **¿Qué curso?** (1°–6°) → **¿Qué vamos a leer?** (o **🧭 Ubicar nivel**: evaluación de ubicación, 10 palabras por nivel, 8 bien para pasar, sin colores p/b/d, docs/08) (sílabas / palabras / pseudopalabras por
 estructura, 11 bancos) → **Lee la palabra** (12 palabras, una por una) → **¿A qué jugamos?** → juego.
 Los 4 juegos usan las mismas 12 palabras.
 
@@ -44,7 +44,7 @@ Comunes:
   volver al inicio; con perfil siguen.
 - **Perfil por niño opcional** (docs/11): en el inicio, "¿Quién juega?" con apodo/iniciales + animalito + curso.
   Guarda por niño nivel, estrellas, disfraces, medallas, velocidades por juego, última lista y resultado de
-  Ubicar nivel (tabla `ninos`, `src/data/ninos.ts`). Se administran en Ajustes (cambiar curso, borrar). Sin perfil,
+  Ubicar nivel con su detalle, visible en Ajustes (tabla `ninos`, `src/data/ninos.ts`). Se administran en Ajustes (cambiar curso, borrar). Sin perfil,
   todo funciona como antes. Todo en IndexedDB del aparato; sin servidor de datos.
 - Sonidos (swish, pop) generados con Web Audio: sin archivos ni copyright.
 - Ajustes: letra Andika/OpenDyslexic, colores p/b/d, sonido, versión y botón **"Actualizar la app"**.
@@ -88,7 +88,8 @@ Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `in
 
 ## Pendiente / ideas
 
-- Respuestas de Fran marcadas [CONFIRMAR] en `docs/03` a `docs/06`, `docs/08` y `docs/12`.
+- Fran respondió las dudas de docs/08 a docs/12 el 13 dic 2026 (vía Gonzalo). Quedan [CONFIRMAR] en `docs/03` a `docs/06`,
+  revisar las palabras nuevas por curso (docs/10) y probar el modo escucha con niños (docs/12).
 - Nota de Fran (13 dic 2026), en lista: más palabras y acordes al curso (✅ docs/10), más medallas (✅ docs/09), perfiles por niño (✅ docs/11),
   y que la app escuche al niño y detecte si leyó bien (✅ docs/12, versión simple en Turbo "voz alta": propone ✓/✗,
   solo palabras reales; probar con niños reales).

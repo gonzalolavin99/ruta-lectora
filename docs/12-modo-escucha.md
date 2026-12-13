@@ -58,9 +58,12 @@ y se apaga al llegar a la meta, al salir o al cambiar de modo.
 3. Tocar **"👂 La app escucha"** hasta que diga **sí** → **🗣️ Leo en voz alta** → Permitir el micrófono.
 4. Leer en voz alta y mirar la pastilla sobre ✓ / ✗.
 
-## [CONFIRMAR] con Fran
+## Respuestas de Fran (vía Gonzalo, 13 dic 2026)
+
+- ✅ No avanza nunca solo: Fran siempre confirma tocando ✓ o ✗.
+- ✅ Le parece bien que el audio pase por Apple (Safari) mientras se usa.
+
+## [CONFIRMAR] con Fran, después de probarlo con niños
 
 - **[CONFIRMAR]** ¿Le sirve en sesión, o distrae? ¿Acierta con los niños reales (voz baja, lectura silabeada)?
-- **[CONFIRMAR]** ¿Quiere que al proponer ✓ avance solo (sin tocar)? Hoy no avanza nunca solo.
 - **[CONFIRMAR]** ¿Llevarlo a otros juegos o a la lectura de "Lee la palabra"? ¿Intentar con pseudopalabras?
-- **[CONFIRMAR]** ¿Le parece bien que el audio pase por Apple (Safari) mientras se usa?
