@@ -9,7 +9,7 @@
 - Se ven en **"¿A qué jugamos?"**. Las que faltan aparecen en gris, con lo que hay que hacer para ganarlas.
 - Al ganar una, aparece el aviso grande **"¡Medalla nueva!"**.
 - Son **solo motivación**: no cambian la dificultad.
-- **Se reinician al volver a la lista de cursos**, cuando entra otro niño (todavía no hay perfiles).
+- **Se reinician al volver a la lista de cursos**, cuando entra otro niño. Con perfil por niño (docs/11) se guardan entre sesiones.
 
 ## Las 9 medallas
 

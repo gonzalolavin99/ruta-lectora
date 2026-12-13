@@ -44,7 +44,7 @@ Para que la sesión de 45 minutos tenga sensación de avance:
 | 5 | 🍩 Dona | | |
 
 - **Los niveles NO cambian la dificultad.** Son solo motivación; la dificultad sigue siendo la velocidad, que maneja Fran.
-- El progreso se mantiene aunque se cambie de contenido o de juego, y **se reinicia al volver a la lista de cursos**, que es cuando suele entrar otro niño. Como no hay perfiles, no se guarda entre días.
+- El progreso se mantiene aunque se cambie de contenido o de juego, y **se reinicia al volver a la lista de cursos**, que es cuando suele entrar otro niño. Sin perfil no se guarda entre días; con perfil por niño sí (docs/11).
 
 ---
 

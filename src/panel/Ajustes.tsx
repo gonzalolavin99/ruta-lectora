@@ -74,7 +74,7 @@ function FilaNino({ nino }: { nino: Nino }) {
     <div className="fila-nino">
       <span className="fila-nino-nombre">
         <span aria-hidden>{nino.emoji}</span> {nino.apodo}
-        <small> · nivel {nivelDe(nino.progreso.estrellas)}, {nino.progreso.medallas.length} medallas</small>
+        <small> · nivel {nivelDe(nino.progreso.estrellas)}, {nino.progreso.medallas.length} {nino.progreso.medallas.length === 1 ? 'medalla' : 'medallas'}</small>
       </span>
       <select
         className="selector-curso"

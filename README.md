@@ -38,6 +38,7 @@ versiones nuevas sola al abrirla, al volver a ella y cada hora.
 | `docs/08-evaluacion-inicial.md` | Fase 5: evaluación inicial de ubicación (🧭 Ubicar nivel) |
 | `docs/09-mas-medallas.md` | 6 medallas nuevas (pedido de Fran, dic 2026) |
 | `docs/10-palabras-por-curso.md` | Más palabras y palabras acordes a cada curso (pedido de Fran, dic 2026) |
+| `docs/11-perfiles-por-nino.md` | Perfil opcional por niño: apodo, animalito y curso; guarda su progreso (pedido de Fran, dic 2026) |
 | `docs/estilos-por-tramo.html` | Colores y letra de cada tramo |
 
 ## Fases
