@@ -16,6 +16,7 @@
       "estructura": "CCV-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -29,6 +30,7 @@
       "estructura": "CV-CV-CVC",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -43,6 +45,7 @@
       "estructura": "CVC-CVV-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -57,6 +60,7 @@
       "estructura": "VC-CV-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -70,6 +74,7 @@
       "estructura": "CCVC-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -84,6 +89,7 @@
       "estructura": "CV-CV-CCV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -98,6 +104,7 @@
       "estructura": "CV-CV-CVV-CVV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -111,6 +118,7 @@
       "estructura": "CVC-CVV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -124,6 +132,7 @@
       "estructura": "VC-CVC-CCV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -137,6 +146,7 @@
       "estructura": "CVC-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -151,6 +161,7 @@
       "estructura": "CV-CVC-CV-CVV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -164,6 +175,7 @@
       "estructura": "CV-CV-CVC",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -177,6 +189,7 @@
       "estructura": "VC-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -191,6 +204,7 @@
       "estructura": "VC-CV-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -204,6 +218,7 @@
       "estructura": "CVC-CVC-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -217,6 +232,7 @@
       "estructura": "CV-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -230,6 +246,7 @@
       "estructura": "CVC-CV-CVC",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -243,6 +260,7 @@
       "estructura": "CVC-CCV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -256,6 +274,7 @@
       "estructura": "CV-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -269,6 +288,7 @@
       "estructura": "CCVC-CVV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -283,6 +303,7 @@
       "estructura": "VC-CV-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -297,6 +318,7 @@
       "estructura": "CVC-CV-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -311,6 +333,7 @@
       "estructura": "V-CVV-CV-CVV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -324,6 +347,7 @@
       "estructura": "CV-CV-VV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -338,6 +362,7 @@
       "estructura": "CV-CV-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -351,6 +376,7 @@
       "estructura": "VC-CCV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 1,
       "revisado": false
     },
     {
@@ -365,6 +391,7 @@
       "estructura": "VC-CCV-CVV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -379,6 +406,7 @@
       "estructura": "CV-CVC-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -393,6 +421,7 @@
       "estructura": "VC-CV-V-CVC",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
       "revisado": false
     },
     {
@@ -407,6 +436,423 @@
       "estructura": "CV-CCV-CV-CV",
       "tipo": "palabra",
       "frecuencia": "baja",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-mariposa",
+      "texto": "mariposa",
+      "silabas": [
+        "ma",
+        "ri",
+        "po",
+        "sa"
+      ],
+      "estructura": "CV-CV-CV-CV",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-calendario",
+      "texto": "calendario",
+      "silabas": [
+        "ca",
+        "len",
+        "da",
+        "rio"
+      ],
+      "estructura": "CV-CVC-CV-CVV",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-computador",
+      "texto": "computador",
+      "silabas": [
+        "com",
+        "pu",
+        "ta",
+        "dor"
+      ],
+      "estructura": "CVC-CV-CV-CVC",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-helicóptero",
+      "texto": "helicóptero",
+      "silabas": [
+        "he",
+        "li",
+        "cóp",
+        "te",
+        "ro"
+      ],
+      "estructura": "V-CV-CVC-CV-CV",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-biblioteca",
+      "texto": "biblioteca",
+      "silabas": [
+        "bi",
+        "blio",
+        "te",
+        "ca"
+      ],
+      "estructura": "CV-CCVV-CV-CV",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-zanahoria",
+      "texto": "zanahoria",
+      "silabas": [
+        "za",
+        "na",
+        "ho",
+        "ria"
+      ],
+      "estructura": "CV-CV-V-CVV",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-hipopótamo",
+      "texto": "hipopótamo",
+      "silabas": [
+        "hi",
+        "po",
+        "pó",
+        "ta",
+        "mo"
+      ],
+      "estructura": "V-CV-CV-CV-CV",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-termómetro",
+      "texto": "termómetro",
+      "silabas": [
+        "ter",
+        "mó",
+        "me",
+        "tro"
+      ],
+      "estructura": "CVC-CV-CV-CCV",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-submarino",
+      "texto": "submarino",
+      "silabas": [
+        "sub",
+        "ma",
+        "ri",
+        "no"
+      ],
+      "estructura": "CVC-CV-CV-CV",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-paracaídas",
+      "texto": "paracaídas",
+      "silabas": [
+        "pa",
+        "ra",
+        "ca",
+        "í",
+        "das"
+      ],
+      "estructura": "CV-CV-CV-V-CVC",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-volantín",
+      "texto": "volantín",
+      "silabas": [
+        "vo",
+        "lan",
+        "tín"
+      ],
+      "estructura": "CV-CVC-CVC",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-cumpleaños",
+      "texto": "cumpleaños",
+      "silabas": [
+        "cum",
+        "ple",
+        "a",
+        "ños"
+      ],
+      "estructura": "CVC-CCV-V-CVC",
+      "tipo": "palabra",
+      "curso": 3,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-electricidad",
+      "texto": "electricidad",
+      "silabas": [
+        "e",
+        "lec",
+        "tri",
+        "ci",
+        "dad"
+      ],
+      "estructura": "V-CVC-CCV-CV-CVC",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-democracia",
+      "texto": "democracia",
+      "silabas": [
+        "de",
+        "mo",
+        "cra",
+        "cia"
+      ],
+      "estructura": "CV-CV-CCV-CVV",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-fotosíntesis",
+      "texto": "fotosíntesis",
+      "silabas": [
+        "fo",
+        "to",
+        "sín",
+        "te",
+        "sis"
+      ],
+      "estructura": "CV-CV-CVC-CV-CVC",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-independencia",
+      "texto": "independencia",
+      "silabas": [
+        "in",
+        "de",
+        "pen",
+        "den",
+        "cia"
+      ],
+      "estructura": "VC-CV-CVC-CVC-CVV",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-constitución",
+      "texto": "constitución",
+      "silabas": [
+        "cons",
+        "ti",
+        "tu",
+        "ción"
+      ],
+      "estructura": "CVCC-CV-CV-CVVC",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-metamorfosis",
+      "texto": "metamorfosis",
+      "silabas": [
+        "me",
+        "ta",
+        "mor",
+        "fo",
+        "sis"
+      ],
+      "estructura": "CV-CV-CVC-CV-CVC",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-hemisferio",
+      "texto": "hemisferio",
+      "silabas": [
+        "he",
+        "mis",
+        "fe",
+        "rio"
+      ],
+      "estructura": "V-CVC-CV-CVV",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-biodiversidad",
+      "texto": "biodiversidad",
+      "silabas": [
+        "bio",
+        "di",
+        "ver",
+        "si",
+        "dad"
+      ],
+      "estructura": "CVV-CV-CVC-CV-CVC",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-geografía",
+      "texto": "geografía",
+      "silabas": [
+        "ge",
+        "o",
+        "gra",
+        "fí",
+        "a"
+      ],
+      "estructura": "CV-V-CCV-CV-V",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-ecosistema",
+      "texto": "ecosistema",
+      "silabas": [
+        "e",
+        "co",
+        "sis",
+        "te",
+        "ma"
+      ],
+      "estructura": "V-CV-CVC-CV-CV",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-arqueología",
+      "texto": "arqueología",
+      "silabas": [
+        "ar",
+        "que",
+        "o",
+        "lo",
+        "gí",
+        "a"
+      ],
+      "estructura": "VC-CV-V-CV-CV-V",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-perpendicular",
+      "texto": "perpendicular",
+      "silabas": [
+        "per",
+        "pen",
+        "di",
+        "cu",
+        "lar"
+      ],
+      "estructura": "CVC-CVC-CV-CV-CVC",
+      "tipo": "palabra",
+      "curso": 5,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-elefante",
+      "texto": "elefante",
+      "silabas": [
+        "e",
+        "le",
+        "fan",
+        "te"
+      ],
+      "estructura": "V-CV-CVC-CV",
+      "tipo": "palabra",
+      "curso": 1,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-bicicleta",
+      "texto": "bicicleta",
+      "silabas": [
+        "bi",
+        "ci",
+        "cle",
+        "ta"
+      ],
+      "estructura": "CV-CV-CCV-CV",
+      "tipo": "palabra",
+      "curso": 1,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-tortuga",
+      "texto": "tortuga",
+      "silabas": [
+        "tor",
+        "tu",
+        "ga"
+      ],
+      "estructura": "CVC-CV-CV",
+      "tipo": "palabra",
+      "curso": 1,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-chocolate",
+      "texto": "chocolate",
+      "silabas": [
+        "cho",
+        "co",
+        "la",
+        "te"
+      ],
+      "estructura": "CV-CV-CV-CV",
+      "tipo": "palabra",
+      "curso": 1,
+      "revisado": false
+    },
+    {
+      "id": "dec-11-pantalón",
+      "texto": "pantalón",
+      "silabas": [
+        "pan",
+        "ta",
+        "lón"
+      ],
+      "estructura": "CVC-CV-CVC",
+      "tipo": "palabra",
+      "curso": 1,
       "revisado": false
     }
   ]

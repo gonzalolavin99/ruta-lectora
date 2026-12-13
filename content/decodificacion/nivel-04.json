@@ -224,6 +224,171 @@
       "estructura": "CV-CV",
       "tipo": "pseudopalabra",
       "revisado": false
+    },
+    {
+      "id": "dec-04-dafo",
+      "texto": "dafo",
+      "silabas": [
+        "da",
+        "fo"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-lebu",
+      "texto": "lebu",
+      "silabas": [
+        "le",
+        "bu"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-mitu",
+      "texto": "mitu",
+      "silabas": [
+        "mi",
+        "tu"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-poru",
+      "texto": "poru",
+      "silabas": [
+        "po",
+        "ru"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-sudi",
+      "texto": "sudi",
+      "silabas": [
+        "su",
+        "di"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-tine",
+      "texto": "tine",
+      "silabas": [
+        "ti",
+        "ne"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-gofa",
+      "texto": "gofa",
+      "silabas": [
+        "go",
+        "fa"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-nume",
+      "texto": "nume",
+      "silabas": [
+        "nu",
+        "me"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-rapu",
+      "texto": "rapu",
+      "silabas": [
+        "ra",
+        "pu"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-fesi",
+      "texto": "fesi",
+      "silabas": [
+        "fe",
+        "si"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-bupi",
+      "texto": "bupi",
+      "silabas": [
+        "bu",
+        "pi"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-ladu",
+      "texto": "ladu",
+      "silabas": [
+        "la",
+        "du"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-mesu",
+      "texto": "mesu",
+      "silabas": [
+        "me",
+        "su"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-nefa",
+      "texto": "nefa",
+      "silabas": [
+        "ne",
+        "fa"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-04-dipo",
+      "texto": "dipo",
+      "silabas": [
+        "di",
+        "po"
+      ],
+      "estructura": "CV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
     }
   ]
 }

@@ -224,6 +224,171 @@
       "estructura": "CCV-CV",
       "tipo": "pseudopalabra",
       "revisado": false
+    },
+    {
+      "id": "dec-08-blapo",
+      "texto": "blapo",
+      "silabas": [
+        "bla",
+        "po"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-clemi",
+      "texto": "clemi",
+      "silabas": [
+        "cle",
+        "mi"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-drino",
+      "texto": "drino",
+      "silabas": [
+        "dri",
+        "no"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-frapu",
+      "texto": "frapu",
+      "silabas": [
+        "fra",
+        "pu"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-grosi",
+      "texto": "grosi",
+      "silabas": [
+        "gro",
+        "si"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-plina",
+      "texto": "plina",
+      "silabas": [
+        "pli",
+        "na"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-trule",
+      "texto": "trule",
+      "silabas": [
+        "tru",
+        "le"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-brefa",
+      "texto": "brefa",
+      "silabas": [
+        "bre",
+        "fa"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-crodu",
+      "texto": "crodu",
+      "silabas": [
+        "cro",
+        "du"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-flesa",
+      "texto": "flesa",
+      "silabas": [
+        "fle",
+        "sa"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-glumo",
+      "texto": "glumo",
+      "silabas": [
+        "glu",
+        "mo"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-prute",
+      "texto": "prute",
+      "silabas": [
+        "pru",
+        "te"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-trami",
+      "texto": "trami",
+      "silabas": [
+        "tra",
+        "mi"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-bloso",
+      "texto": "bloso",
+      "silabas": [
+        "blo",
+        "so"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-08-crapi",
+      "texto": "crapi",
+      "silabas": [
+        "cra",
+        "pi"
+      ],
+      "estructura": "CCV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
     }
   ]
 }

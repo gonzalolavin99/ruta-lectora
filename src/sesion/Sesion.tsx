@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { claveVelocidad, guardarVelocidad, type Preferencias } from '../data/db';
-import { obtenerBanco, type Banco } from '../engine/contenido';
+import { estimulosParaCurso, obtenerBanco, type Banco, type Estimulo } from '../engine/contenido';
 import { Basket } from '../games/basket/Basket';
 import type { PropsJuego } from '../games/comun/JuegoArcade';
 import { elegirPalabras, elegirRegla, type Regla } from '../games/comun/reglas';
@@ -28,9 +28,9 @@ interface Ronda {
   palabras: Banco['estimulos'];
 }
 
-function nuevaRonda(banco: Banco, anterior?: Regla): Ronda {
-  const regla = elegirRegla(banco.estimulos, anterior);
-  return { id: Date.now(), regla, palabras: elegirPalabras(banco.estimulos, regla) };
+function nuevaRonda(estimulos: Estimulo[], anterior?: Regla): Ronda {
+  const regla = elegirRegla(estimulos, anterior);
+  return { id: Date.now(), regla, palabras: elegirPalabras(estimulos, regla) };
 }
 
 type Fase = { tipo: 'presentacion' } | { tipo: 'elegir' } | { tipo: 'jugar'; juego: Juego };
@@ -39,7 +39,9 @@ type Fase = { tipo: 'presentacion' } | { tipo: 'elegir' } | { tipo: 'jugar'; jue
 // y todos los juegos usan esas mismas palabras.
 export function Sesion({ curso, nivel, tema, preferencias, progreso, alCambiarProgreso, alSalir }: Props) {
   const banco = obtenerBanco('decodificacion', nivel)!;
-  const [ronda, setRonda] = useState(() => nuevaRonda(banco));
+  // Solo las palabras acordes al curso del niño (docs/10).
+  const [estimulos] = useState(() => estimulosParaCurso(banco.estimulos, curso));
+  const [ronda, setRonda] = useState(() => nuevaRonda(estimulos));
   const [fase, setFase] = useState<Fase>({ tipo: 'presentacion' });
   const { estrellas, disfraces } = progreso;
 
@@ -111,7 +113,7 @@ export function Sesion({ curso, nivel, tema, preferencias, progreso, alCambiarPr
     alElegirDisfraz: (id) => alCambiarProgreso((p) => elegirDisfraz(p, juego, id)),
     alOtroJuego: () => setFase({ tipo: 'elegir' }),
     alPalabrasNuevas: () => {
-      setRonda(nuevaRonda(banco, ronda.regla));
+      setRonda(nuevaRonda(estimulos, ronda.regla));
       setFase({ tipo: 'presentacion' });
     },
     alSalir,
@@ -121,7 +123,7 @@ export function Sesion({ curso, nivel, tema, preferencias, progreso, alCambiarPr
   if (juego === 'basket') pantallaJuego = <Basket key={clave} {...props} />;
   else if (juego === 'crash') pantallaJuego = <Crash key={clave} {...props} />;
   else if (juego === 'memoria') pantallaJuego = <Memoria key={clave} {...props} />;
-  else pantallaJuego = <Turbo key={clave} {...props} banco={banco.estimulos} />;
+  else pantallaJuego = <Turbo key={clave} {...props} banco={estimulos} />;
   return (
     <>
       {pantallaJuego}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nivelesDisponibles, type Estimulo } from '../../engine/contenido';
+import { estimulosParaCurso, nivelesDisponibles, type Estimulo } from '../../engine/contenido';
 import { armarCola, clasificar, elegirPalabras, elegirRegla, reglasValidas } from './reglas';
 
 const e = (texto: string, silabas: string[]): Estimulo =>
@@ -47,6 +47,19 @@ describe('palabras de la ronda', () => {
       expect(new Set(palabras.map((p) => p.id)).size).toBe(palabras.length);
       expect(palabras.filter((p) => clasificar(p, regla) === true).length).toBeGreaterThanOrEqual(4);
       expect(palabras.filter((p) => clasificar(p, regla) === false).length).toBeGreaterThanOrEqual(4);
+    });
+  }
+});
+
+describe('palabras acordes al curso: cada curso tiene consignas y 12 palabras', () => {
+  for (const b of nivelesDisponibles('decodificacion')) {
+    it(`nivel ${b.nivel}`, () => {
+      for (let curso = 1; curso <= 6; curso++) {
+        const pool = estimulosParaCurso(b.estimulos, curso);
+        const validas = reglasValidas(pool);
+        expect(validas.length, `curso ${curso}`).toBeGreaterThan(0);
+        for (const r of validas) expect(elegirPalabras(pool, r).length, `curso ${curso} ${r.tipo} ${r.valor}`).toBeGreaterThanOrEqual(8);
+      }
     });
   }
 });

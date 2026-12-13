@@ -224,6 +224,171 @@
       "estructura": "CVV-CV",
       "tipo": "pseudopalabra",
       "revisado": false
+    },
+    {
+      "id": "dec-10-buepo",
+      "texto": "buepo",
+      "silabas": [
+        "bue",
+        "po"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-diaso",
+      "texto": "diaso",
+      "silabas": [
+        "dia",
+        "so"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-fueli",
+      "texto": "fueli",
+      "silabas": [
+        "fue",
+        "li"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-gaimo",
+      "texto": "gaimo",
+      "silabas": [
+        "gai",
+        "mo"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-lieno",
+      "texto": "lieno",
+      "silabas": [
+        "lie",
+        "no"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-muapi",
+      "texto": "muapi",
+      "silabas": [
+        "mua",
+        "pi"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-noila",
+      "texto": "noila",
+      "silabas": [
+        "noi",
+        "la"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-piemo",
+      "texto": "piemo",
+      "silabas": [
+        "pie",
+        "mo"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-ruefa",
+      "texto": "ruefa",
+      "silabas": [
+        "rue",
+        "fa"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-sauto",
+      "texto": "sauto",
+      "silabas": [
+        "sau",
+        "to"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-tiame",
+      "texto": "tiame",
+      "silabas": [
+        "tia",
+        "me"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-cuimo",
+      "texto": "cuimo",
+      "silabas": [
+        "cui",
+        "mo"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-beuta",
+      "texto": "beuta",
+      "silabas": [
+        "beu",
+        "ta"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-joima",
+      "texto": "joima",
+      "silabas": [
+        "joi",
+        "ma"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-10-luapo",
+      "texto": "luapo",
+      "silabas": [
+        "lua",
+        "po"
+      ],
+      "estructura": "CVV-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
     }
   ]
 }

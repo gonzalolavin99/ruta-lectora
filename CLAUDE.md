@@ -49,14 +49,14 @@ Comunes:
 ## Código
 
 ```
-content/decodificacion/nivel-NN.json   Bancos de palabras (11 niveles)
+content/decodificacion/nivel-NN.json   Bancos de palabras (11 niveles; palabras reales con "curso": 1/3/5, docs/10)
 content/juegos/consignas.json          Verbos y frases de las consignas
 src/engine/        Regla adaptativa, carga de contenido, estructura silábica
 src/games/comun/   Reglas/consignas, velocidades, JuegoArcade (pantalla de Basket/Crash), etiquetas, ui
 src/games/basket|crash/  Escenas Phaser       src/games/turbo|memoria/  React
 src/sesion/        Selectores, presentación, Sesion, progreso (niveles, disfraces, medallas)
 src/panel/Ajustes.tsx    src/data/ (db.ts IndexedDB, actualizacion.ts PWA)    src/ui/ (tema, estilos.css, letras)
-docs/              Un documento por entrega (01 diseño … 09 más medallas)
+docs/              Un documento por entrega (01 diseño … 10 palabras por curso)
 ```
 
 Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `iniciar.cmd`):
@@ -85,7 +85,7 @@ Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `in
 ## Pendiente / ideas
 
 - Respuestas de Fran marcadas [CONFIRMAR] en `docs/03` a `docs/06` y `docs/08`.
-- Nota de Fran (13 dic 2026), en lista: más palabras, palabras acordes al curso, más medallas (✅ docs/09), perfiles por niño,
+- Nota de Fran (13 dic 2026), en lista: más palabras y acordes al curso (✅ docs/10), más medallas (✅ docs/09), perfiles por niño,
   y que la app escuche al niño y detecte si leyó bien (reconocimiento de voz: poco fiable en pseudopalabras y
   el audio puede pasar por Apple; idea: la app propone ✓/✗ y la fono corrige).
 - Ideas no elegidas aún (docs/04): más disfraces, ronda especial cada 3 niveles, escenarios por curso

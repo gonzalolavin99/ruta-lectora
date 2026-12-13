@@ -224,6 +224,171 @@
       "estructura": "CVC-CV",
       "tipo": "pseudopalabra",
       "revisado": false
+    },
+    {
+      "id": "dec-06-talfo",
+      "texto": "talfo",
+      "silabas": [
+        "tal",
+        "fo"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-merpa",
+      "texto": "merpa",
+      "silabas": [
+        "mer",
+        "pa"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-bunsa",
+      "texto": "bunsa",
+      "silabas": [
+        "bun",
+        "sa"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-dolfi",
+      "texto": "dolfi",
+      "silabas": [
+        "dol",
+        "fi"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-gasme",
+      "texto": "gasme",
+      "silabas": [
+        "gas",
+        "me"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-pirta",
+      "texto": "pirta",
+      "silabas": [
+        "pir",
+        "ta"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-nolsu",
+      "texto": "nolsu",
+      "silabas": [
+        "nol",
+        "su"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-tarle",
+      "texto": "tarle",
+      "silabas": [
+        "tar",
+        "le"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-culbo",
+      "texto": "culbo",
+      "silabas": [
+        "cul",
+        "bo"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-simpe",
+      "texto": "simpe",
+      "silabas": [
+        "sim",
+        "pe"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-laspo",
+      "texto": "laspo",
+      "silabas": [
+        "las",
+        "po"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-rusfa",
+      "texto": "rusfa",
+      "silabas": [
+        "rus",
+        "fa"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-bendo",
+      "texto": "bendo",
+      "silabas": [
+        "ben",
+        "do"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-polmi",
+      "texto": "polmi",
+      "silabas": [
+        "pol",
+        "mi"
+      ],
+      "estructura": "CVC-CV",
+      "tipo": "pseudopalabra",
+      "revisado": false
+    },
+    {
+      "id": "dec-06-tumol",
+      "texto": "tumol",
+      "silabas": [
+        "tu",
+        "mol"
+      ],
+      "estructura": "CV-CVC",
+      "tipo": "pseudopalabra",
+      "revisado": false
     }
   ]
 }

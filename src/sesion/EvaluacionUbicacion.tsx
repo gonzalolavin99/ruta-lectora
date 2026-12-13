@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { nivelesDisponibles, tipoDeBanco, type Banco, type Estimulo } from '../engine/contenido';
+import { estimulosParaCurso, nivelesDisponibles, tipoDeBanco, type Banco, type Estimulo } from '../engine/contenido';
 import {
   elegirParaPaso,
   estadoPaso,
@@ -51,11 +51,11 @@ export function EvaluacionUbicacion({ curso, colorearLetras, alJugar, alVolver }
 
   const empezarPaso = useCallback(
     (nivel: number): PasoEnCurso => {
-      const palabras = elegirParaPaso(banco(nivel).estimulos, usados.current);
+      const palabras = elegirParaPaso(estimulosParaCurso(banco(nivel).estimulos, curso), usados.current);
       palabras.forEach((p) => usados.current.add(p.texto));
       return { nivel, palabras, respuestas: [] };
     },
-    [banco],
+    [banco, curso],
   );
 
   const [estado, setEstado] = useState<Estado>(() => ({
