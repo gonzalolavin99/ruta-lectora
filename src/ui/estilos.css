@@ -149,7 +149,7 @@ button:disabled { opacity: .4; cursor: default; }
 }
 .tarjeta-contenido:active { transform: translate(3px, 4px); box-shadow: none; }
 .contenido-nombre { font-family: var(--fuente-titulo); font-size: 24px; font-weight: 700; }
-.contenido-ejemplo { font-size: 18px; opacity: .85; }
+.contenido-ejemplo { font-size: 18px; opacity: .85; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 900px) { .grupos { grid-template-columns: 1fr; } }
 
 /* ---------- presentación de palabras ---------- */
