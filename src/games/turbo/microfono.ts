@@ -8,7 +8,6 @@ type Reconocimiento = any;
 function claseReconocimiento(): (new () => Reconocimiento) | null {
   if (typeof window === 'undefined') return null;
   const w = window as any;
-  if (location.search.includes('simular-escucha')) return Simulado as any; // TEMPORAL: prueba visual
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
@@ -83,20 +82,4 @@ export class Microfono {
       this.rec = null;
     }
   }
-}
-
-// TEMPORAL: simula el reconocimiento leyendo la palabra en pantalla (bien, mal, bien...).
-class Simulado {
-  onresult: any; onerror: any; onend: any; private id: any; private n = 0; private ultima = '';
-  start() {
-    this.id = setInterval(() => {
-      const t = document.querySelector('.turbo-palabra')?.textContent ?? '';
-      if (!t || t === '?' || t === this.ultima) return;
-      this.ultima = t;
-      const dicho = this.n++ % 2 === 0 ? 'la ' + t : 'zapallo';
-      const r: any = [{ transcript: dicho }]; r.isFinal = true;
-      this.onresult?.({ resultIndex: 0, results: [r] });
-    }, 700);
-  }
-  abort() { clearInterval(this.id); }
 }

@@ -30,7 +30,7 @@ Los 4 juegos usan las mismas 12 palabras.
 |---|---|---|
 | Basket (Phaser) | Caen pelotas con palabras; el niño **arrastra el aro** para atrapar solo las que cumplen la consigna ("Encesta las que tienen la letra o"). 3 vidas: pierde al atrapar una incorrecta o dejar pasar una correcta | Velocidad 1–10 |
 | Crash (Phaser) | Suben burbujas; **tocar** para reventar solo las correctas. Mismas vidas | Velocidad 1–10 |
-| Turbo (React) | Carrera vs. rival: palabra se muestra y se tapa; ambos avanzan con cada palabra (✓ niño +1 y rival +½, ✗ rival +1 y niño +¼, `avance.ts`); paisaje en movimiento; meta a 10 pasos → celebración en la pista → podio con copa. Modo "voz alta" (la fono marca ✓/✗, o flechas → ←) o "elige la palabra" (3 opciones parecidas). Personajes: auto, delfín (mar), cohete (espacio) | Tiempo de exposición (velocidad 1–10) |
+| Turbo (React) | Carrera vs. rival: palabra se muestra y se tapa; ambos avanzan con cada palabra (✓ niño +1 y rival +½, ✗ rival +1 y niño +¼, `avance.ts`); paisaje en movimiento; meta a 10 pasos → celebración en la pista → podio con copa. Modo "voz alta" (la fono marca ✓/✗, o flechas → ←) o "elige la palabra" (3 opciones parecidas). Personajes: auto, delfín (mar), cohete (espacio). **👂 La app escucha** (opcional, solo palabras reales): reconocimiento de voz del navegador propone ✓/✗ y la fono decide (`oido.ts`, `microfono.ts`, docs/12) | Tiempo de exposición (velocidad 1–10) |
 | Memoria (React) | 2–5 palabras numeradas se tapan; tocar en el mismo orden entre distractoras. 6 intentos | Cantidad de palabras 2–5 |
 
 Comunes:
@@ -59,7 +59,7 @@ src/games/comun/   Reglas/consignas, velocidades, JuegoArcade (pantalla de Baske
 src/games/basket|crash/  Escenas Phaser       src/games/turbo|memoria/  React
 src/sesion/        Selectores, presentación, Sesion, progreso (niveles, disfraces, medallas)
 src/panel/Ajustes.tsx    src/data/ (db.ts IndexedDB, actualizacion.ts PWA)    src/ui/ (tema, estilos.css, letras)
-docs/              Un documento por entrega (01 diseño … 11 perfiles por niño)
+docs/              Un documento por entrega (01 diseño … 12 modo escucha)
 ```
 
 Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `iniciar.cmd`):
@@ -87,10 +87,10 @@ Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `in
 
 ## Pendiente / ideas
 
-- Respuestas de Fran marcadas [CONFIRMAR] en `docs/03` a `docs/06` y `docs/08`.
+- Respuestas de Fran marcadas [CONFIRMAR] en `docs/03` a `docs/06`, `docs/08` y `docs/12`.
 - Nota de Fran (13 dic 2026), en lista: más palabras y acordes al curso (✅ docs/10), más medallas (✅ docs/09), perfiles por niño (✅ docs/11),
-  y que la app escuche al niño y detecte si leyó bien (reconocimiento de voz: poco fiable en pseudopalabras y
-  el audio puede pasar por Apple; idea: la app propone ✓/✗ y la fono corrige).
+  y que la app escuche al niño y detecte si leyó bien (✅ docs/12, versión simple en Turbo "voz alta": propone ✓/✗,
+  solo palabras reales; probar con niños reales).
 - Ideas no elegidas aún (docs/04): más disfraces, ronda especial cada 3 niveles, escenarios por curso
   ("mundos"), juego "Detective" (oración → dibujo, requiere pictogramas ARASAAC).
 - Métricas e informes PDF: ahora hay perfiles (docs/11) pero no historial de aciertos; redefinir con Fran si los quiere.
