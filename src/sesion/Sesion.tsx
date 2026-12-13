@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { claveVelocidad, guardarVelocidad, type Preferencias } from '../data/db';
+import { guardarVelocidadNino, velocidadDeNino, type Nino } from '../data/ninos';
 import { estimulosParaCurso, obtenerBanco, type Banco, type Estimulo } from '../engine/contenido';
 import { Basket } from '../games/basket/Basket';
 import type { PropsJuego } from '../games/comun/JuegoArcade';
@@ -17,6 +18,7 @@ interface Props {
   nivel: number;
   tema: Tema;
   preferencias: Preferencias;
+  nino?: Nino; // con perfil, la velocidad se guarda por niño (docs/11)
   progreso: ProgresoSesion;
   alCambiarProgreso: (cambio: (p: ProgresoSesion) => ProgresoSesion) => void;
   alSalir: () => void;
@@ -37,7 +39,7 @@ type Fase = { tipo: 'presentacion' } | { tipo: 'elegir' } | { tipo: 'jugar'; jue
 
 // Una sesión: primero se leen las palabras, después el niño elige a qué jugar,
 // y todos los juegos usan esas mismas palabras.
-export function Sesion({ curso, nivel, tema, preferencias, progreso, alCambiarProgreso, alSalir }: Props) {
+export function Sesion({ curso, nivel, tema, preferencias, nino, progreso, alCambiarProgreso, alSalir }: Props) {
   const banco = obtenerBanco('decodificacion', nivel)!;
   // Solo las palabras acordes al curso del niño (docs/10).
   const [estimulos] = useState(() => estimulosParaCurso(banco.estimulos, curso));
@@ -97,6 +99,13 @@ export function Sesion({ curso, nivel, tema, preferencias, progreso, alCambiarPr
   }
 
   const { juego } = fase;
+  const velocidadPorDefecto = juego === 'memoria' ? 2 : 1;
+  const delCurso = {
+    velocidad: preferencias.velocidades[claveVelocidad(juego, curso)] ?? velocidadPorDefecto,
+    fija: preferencias.velocidadesFijas[claveVelocidad(juego, curso)] ?? false,
+  };
+  // Un niño nuevo parte con la velocidad del curso; después usa la suya.
+  const inicio = nino ? velocidadDeNino(nino, juego, delCurso.velocidad) : delCurso;
   const props: PropsJuego = {
     tema,
     fuente: preferencias.fuente,
@@ -104,9 +113,9 @@ export function Sesion({ curso, nivel, tema, preferencias, progreso, alCambiarPr
     sonido: preferencias.sonido,
     regla: ronda.regla,
     palabras: ronda.palabras,
-    velocidadInicial: preferencias.velocidades[claveVelocidad(juego, curso)] ?? (juego === 'memoria' ? 2 : 1),
-    velocidadFijaInicial: preferencias.velocidadesFijas[claveVelocidad(juego, curso)] ?? false,
-    alCambiarVelocidad: (v, fija) => void guardarVelocidad(juego, curso, v, fija),
+    velocidadInicial: inicio.velocidad,
+    velocidadFijaInicial: nino && nino.velocidades[juego] !== undefined ? inicio.fija : delCurso.fija,
+    alCambiarVelocidad: (v, fija) => void (nino ? guardarVelocidadNino(nino.id, juego, v, fija) : guardarVelocidad(juego, curso, v, fija)),
     estrellasSesion: estrellas,
     alSumarEstrellas: (n) => alCambiarProgreso((p) => registrarRonda(p, juego, n)),
     disfraz: disfraces[juego],

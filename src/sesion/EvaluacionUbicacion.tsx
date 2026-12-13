@@ -15,6 +15,7 @@ interface Props {
   curso: number;
   colorearLetras: boolean;
   alJugar: (nivel: number) => void;
+  alResultado?: (nivel: number) => void; // con perfil, se guarda el nivel sugerido (docs/11)
   alVolver: () => void;
 }
 
@@ -40,8 +41,8 @@ interface Estado {
 
 // Evaluación de ubicación (fase 5): el niño lee en voz alta, la fono marca ✓ / ✗,
 // y la app sube o baja de nivel hasta encontrar dónde conviene trabajar.
-// No se guarda nada: el resultado sirve para la sesión de hoy.
-export function EvaluacionUbicacion({ curso, colorearLetras, alJugar, alVolver }: Props) {
+// Sin perfil no se guarda nada; con perfil se guarda el nivel sugerido.
+export function EvaluacionUbicacion({ curso, colorearLetras, alJugar, alResultado, alVolver }: Props) {
   const bancos = useMemo(() => nivelesDisponibles('decodificacion'), []);
   const min = bancos[0].nivel;
   const max = bancos[bancos.length - 1].nivel;
@@ -67,6 +68,15 @@ export function EvaluacionUbicacion({ curso, colorearLetras, alJugar, alVolver }
 
   const { actual, hechos, resultado } = estado;
   const palabra = actual?.palabras[actual.respuestas.length];
+
+  // Avisa una sola vez el resultado (para guardarlo en el perfil del niño).
+  const avisado = useRef(false);
+  useEffect(() => {
+    if (resultado && !avisado.current) {
+      avisado.current = true;
+      alResultado?.(resultado.nivel);
+    }
+  }, [resultado, alResultado]);
 
   const marcar = useCallback(
     (correcta: boolean) => {

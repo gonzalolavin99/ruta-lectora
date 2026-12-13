@@ -1,8 +1,9 @@
 // Guardado local en el aparato (IndexedDB). Ningún dato sale del aparato.
-// Desde oct 2026 no hay perfiles de niños (pedido de Fran): solo se guardan
-// preferencias de la fonoaudióloga y la última velocidad usada en cada curso.
+// Se guardan las preferencias de la fonoaudióloga, la última velocidad usada en
+// cada curso y, desde dic 2026, perfiles opcionales de niños (docs/11).
 
 import Dexie, { type EntityTable } from 'dexie';
+import type { ProgresoSesion } from '../sesion/progreso';
 
 export type Fuente = 'andika' | 'opendyslexic';
 
@@ -19,8 +20,24 @@ interface Ajuste {
   valor: unknown;
 }
 
+/** Perfil de un niño. Solo apodo o iniciales: nada que identifique al niño fuera de la consulta. */
+export interface Nino {
+  id: string;
+  apodo: string;
+  emoji: string;
+  curso: number;
+  progreso: ProgresoSesion; // estrellas, nivel, disfraces y medallas (siguen de una sesión a otra)
+  velocidades: Record<string, number>; // por juego
+  velocidadesFijas: Record<string, boolean>;
+  ubicacion?: { nivel: number; fecha: number }; // último resultado de "Ubicar nivel"
+  ultimaLista?: number; // última lista que leyó
+  creado: number;
+  ultimaVez: number;
+}
+
 export const db = new Dexie('ruta-lectora') as Dexie & {
   ajustes: EntityTable<Ajuste, 'clave'>;
+  ninos: EntityTable<Nino, 'id'>;
 };
 
 db.version(1).stores({
@@ -31,6 +48,8 @@ db.version(1).stores({
 });
 // Versión 2: se eliminan perfiles, respuestas y rondas.
 db.version(2).stores({ perfiles: null, respuestas: null, rondas: null, ajustes: 'clave' });
+// Versión 3: perfiles opcionales de niños (dic 2026).
+db.version(3).stores({ ajustes: 'clave', ninos: 'id, ultimaVez' });
 
 export const PREFERENCIAS_INICIALES: Preferencias = { fuente: 'andika', sonido: true, colorearLetras: true, velocidades: {}, velocidadesFijas: {} };
 

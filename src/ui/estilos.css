@@ -129,6 +129,41 @@ button:disabled { opacity: .4; cursor: default; }
 .curso-numero { font-family: var(--fuente-titulo); font-size: 88px; font-weight: 700; line-height: 1; }
 .curso-texto { font-family: var(--fuente-titulo); font-size: 24px; font-weight: 600; }
 
+/* ---------- ¿quién juega? (perfiles opcionales, docs/11) ---------- */
+
+.inicio { gap: 22px; }
+.inicio .grilla-cursos { gap: 20px; }
+.inicio .tarjeta-curso { width: 150px; height: 168px; }
+.inicio .curso-numero { font-size: 80px; }
+.quien-juega { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+.quien-juega-titulo { font-family: var(--fuente-titulo); font-size: 32px; font-weight: 700; }
+.fila-ninos { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; max-width: 1080px; max-height: 172px; overflow-y: auto; padding: 4px 8px 8px; }
+.chip-nino {
+  min-height: 64px; padding: 6px 18px 6px 10px;
+  display: flex; align-items: center; gap: 8px;
+  border: var(--borde); border-radius: 999px; background: var(--surface); color: var(--ink);
+  box-shadow: var(--sombra-chica); transition: transform .08s, box-shadow .08s;
+  font-family: var(--fuente-titulo); font-size: 24px; font-weight: 700;
+}
+.chip-nino:active { transform: translate(3px, 4px); box-shadow: none; }
+.chip-nino-emoji { font-size: 36px; line-height: 1; }
+.chip-nino-curso { font-size: 18px; padding: 0 8px; border-radius: 999px; background: var(--primary); border: 2px solid var(--ink); }
+.chip-agregar { background: var(--accent); padding: 6px 22px; }
+
+.nuevo-nino { align-items: stretch; width: min(640px, 94vw); padding: 24px 32px; gap: 16px; }
+.nuevo-nino h2 { text-align: center; }
+.entrada { min-height: 60px; padding: 0 18px; border: var(--borde); border-radius: 14px; background: var(--bg); font-size: 26px; font-weight: 700; }
+.opciones-emoji { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.opcion-emoji { min-height: 60px; font-size: 36px; border: var(--borde); border-radius: 14px; background: var(--bg); }
+.opcion-emoji.activa { background: var(--primary); box-shadow: var(--sombra-chica); transform: scale(1.06); }
+.nuevo-nino-botones { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; }
+
+.fila-nino { display: flex; align-items: center; gap: 10px; }
+.fila-nino-nombre { flex: 1; font-weight: 700; min-width: 0; }
+.fila-nino-nombre small { font-weight: 400; opacity: .75; font-size: 16px; }
+.selector-curso { min-height: 48px; padding: 0 10px; border: var(--borde); border-radius: 12px; background: var(--bg); font-weight: 700; }
+.boton-chico { min-height: 48px; padding: 0 16px; font-size: 20px; }
+
 /* ---------- qué vamos a leer ---------- */
 
 .saludo { display: flex; align-items: center; gap: 12px; }
@@ -148,6 +183,13 @@ button:disabled { opacity: .4; cursor: default; }
   box-shadow: var(--sombra-chica); transition: transform .08s, box-shadow .08s;
 }
 .tarjeta-contenido:active { transform: translate(3px, 4px); box-shadow: none; }
+.tarjeta-contenido { position: relative; }
+.contenido-marca {
+  position: absolute; top: -12px; right: -8px; rotate: 4deg;
+  padding: 0 10px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--accent); color: var(--ink);
+  font-family: var(--fuente-titulo); font-size: 16px; font-weight: 700;
+}
 .contenido-nombre { font-family: var(--fuente-titulo); font-size: 24px; font-weight: 700; }
 .contenido-ejemplo { font-size: 18px; opacity: .85; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 900px) { .grupos { grid-template-columns: 1fr; } }

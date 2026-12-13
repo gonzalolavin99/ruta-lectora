@@ -1,13 +1,20 @@
+import { useState } from 'react';
+import type { Nino } from '../data/ninos';
 import { CURSOS, TEMAS, tramoDeCurso } from '../ui/tema';
 import { Logo } from '../ui/Logo';
+import { NuevoNino } from './NuevoNino';
 
 interface Props {
+  ninos: Nino[];
   alElegir: (curso: number) => void;
+  alElegirNino: (nino: Nino) => void;
+  alCrearNino: (apodo: string, emoji: string, curso: number) => void;
   alAjustes: () => void;
 }
 
-// Página principal: la fonoaudióloga elige el curso del niño (define cómo se ve).
-export function SelectorCurso({ alElegir, alAjustes }: Props) {
+// Página principal: la fonoaudióloga elige al niño (si tiene perfil) o directamente el curso.
+export function SelectorCurso({ ninos, alElegir, alElegirNino, alCrearNino, alAjustes }: Props) {
+  const [creando, setCreando] = useState(false);
   return (
     <div className="pantalla neutra">
       <header className="cabecera">
@@ -17,8 +24,24 @@ export function SelectorCurso({ alElegir, alAjustes }: Props) {
         </button>
       </header>
 
-      <main className="centrada">
-        <h1 className="titulo-grande">¿Qué curso?</h1>
+      <main className="centrada inicio">
+        <section className="quien-juega" aria-label="¿Quién juega?">
+          <span className="quien-juega-titulo">¿Quién juega?</span>
+          <div className="fila-ninos">
+            {ninos.map((n) => (
+              <button key={n.id} className="chip-nino" onClick={() => alElegirNino(n)}>
+                <span className="chip-nino-emoji" aria-hidden>{n.emoji}</span>
+                <span className="chip-nino-apodo">{n.apodo}</span>
+                <span className="chip-nino-curso">{n.curso}°</span>
+              </button>
+            ))}
+            <button className="chip-nino chip-agregar" onClick={() => setCreando(true)}>
+              ＋ {ninos.length ? 'Niño' : 'Agregar niño'}
+            </button>
+          </div>
+        </section>
+
+        <h1 className="titulo-grande">{ninos.length ? 'O elige el curso' : '¿Qué curso?'}</h1>
         <div className="grilla-cursos">
           {CURSOS.map((curso, i) => (
             <button
@@ -33,6 +56,16 @@ export function SelectorCurso({ alElegir, alAjustes }: Props) {
           ))}
         </div>
       </main>
+
+      {creando && (
+        <NuevoNino
+          alCancelar={() => setCreando(false)}
+          alCrear={(apodo, emoji, curso) => {
+            setCreando(false);
+            alCrearNino(apodo, emoji, curso);
+          }}
+        />
+      )}
     </div>
   );
 }

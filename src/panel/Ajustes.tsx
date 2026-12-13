@@ -1,10 +1,19 @@
+import { useState } from 'react';
 import { forzarActualizacion, VERSION } from '../data/actualizacion';
 import { guardarPreferencias, type Preferencias } from '../data/db';
+import { borrarNino, cambiarNino, type Nino } from '../data/ninos';
+import { nivelDe } from '../sesion/progreso';
 import { COLORES_LETRA } from '../ui/letras';
-import { FAMILIA_FUENTE } from '../ui/tema';
+import { CURSOS, FAMILIA_FUENTE } from '../ui/tema';
+
+interface Props {
+  preferencias: Preferencias;
+  ninos: Nino[];
+  alCerrar: () => void;
+}
 
 // Ajustes de la fonoaudióloga (se guardan en este aparato).
-export function Ajustes({ preferencias, alCerrar }: { preferencias: Preferencias; alCerrar: () => void }) {
+export function Ajustes({ preferencias, ninos, alCerrar }: Props) {
   const { fuente, sonido, colorearLetras } = preferencias;
   return (
     <div className="capa" onClick={alCerrar}>
@@ -41,12 +50,47 @@ export function Ajustes({ preferencias, alCerrar }: { preferencias: Preferencias
           Sonido al acertar
         </label>
         <small>En iPad no suena si está en modo silencio.</small>
+        {ninos.length > 0 && (
+          <div className="campo">
+            <span>Niños en este aparato</span>
+            {ninos.map((n) => (
+              <FilaNino key={n.id} nino={n} />
+            ))}
+          </div>
+        )}
         <button className="boton" onClick={alCerrar}>Listo</button>
         <div className="version">
           <small>Versión {VERSION}</small>
           <button className="boton boton-secundario" onClick={() => void forzarActualizacion()}>Actualizar la app</button>
         </div>
       </div>
+    </div>
+  );
+}
+
+function FilaNino({ nino }: { nino: Nino }) {
+  const [confirmando, setConfirmando] = useState(false);
+  return (
+    <div className="fila-nino">
+      <span className="fila-nino-nombre">
+        <span aria-hidden>{nino.emoji}</span> {nino.apodo}
+        <small> · nivel {nivelDe(nino.progreso.estrellas)}, {nino.progreso.medallas.length} medallas</small>
+      </span>
+      <select
+        className="selector-curso"
+        value={nino.curso}
+        aria-label={`Curso de ${nino.apodo}`}
+        onChange={(e) => void cambiarNino(nino.id, { curso: Number(e.target.value) })}
+      >
+        {CURSOS.map((c) => (
+          <option key={c} value={c}>{c}° básico</option>
+        ))}
+      </select>
+      {confirmando ? (
+        <button className="boton boton-peligro boton-chico" onClick={() => void borrarNino(nino.id)}>¿Borrar? Sí</button>
+      ) : (
+        <button className="boton boton-secundario boton-chico" onClick={() => setConfirmando(true)} aria-label={`Borrar a ${nino.apodo}`}>🗑️</button>
+      )}
     </div>
   );
 }
