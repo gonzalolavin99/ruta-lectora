@@ -606,3 +606,26 @@ button:disabled { opacity: .4; cursor: default; }
 
 .version { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 3px dashed var(--bg-puntos); }
 .version small { margin-top: 0 !important; }
+
+/* ---------- evaluación de ubicación (fase 5) ---------- */
+
+.ubicacion { gap: 16px; }
+.ubicacion .centrada { gap: 20px; }
+.ubicacion-nivel {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--fuente-titulo); font-size: 22px; font-weight: 700;
+}
+.ubicacion-nivel .progreso { flex: none; }
+.ubicacion-palabra { display: flex; align-items: center; justify-content: center; }
+.ubicacion-fono { border: var(--borde); border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra-chica); }
+.ubicacion-resultado { max-width: 960px; gap: 14px; padding: 24px 32px; }
+.ubicacion-resultado h2 { font-size: 44px; text-align: center; }
+.ubicacion-etiqueta { margin: 0; font-family: var(--fuente-titulo); font-size: 22px; font-weight: 600; opacity: .75; }
+.ubicacion-detalle { margin: 0; font-size: 20px; text-align: center; }
+.ubicacion-tabla { border-collapse: collapse; font-size: 18px; width: 100%; }
+.ubicacion-tabla td { padding: 6px 10px; border-top: 2px solid var(--bg-puntos); text-align: left; vertical-align: top; }
+.ubicacion-tabla td:first-child { font-weight: 700; white-space: nowrap; }
+.ubicacion-ok { color: #1E7A3C; font-weight: 700; white-space: nowrap; }
+.ubicacion-trabajar { color: #B0433A; font-weight: 700; white-space: nowrap; }
+.ubicacion-errores { opacity: .9; }
+.ubicacion-tiempo { white-space: nowrap; opacity: .75; text-align: right !important; }

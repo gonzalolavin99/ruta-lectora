@@ -22,7 +22,7 @@ español simple, sin jerga. Uso clínico personal, no comercial.
 
 ## Cómo funciona hoy (oct 2026)
 
-Flujo: **¿Qué curso?** (1°–6°) → **¿Qué vamos a leer?** (sílabas / palabras / pseudopalabras por
+Flujo: **¿Qué curso?** (1°–6°) → **¿Qué vamos a leer?** (o **🧭 Ubicar nivel**: evaluación de ubicación, docs/08) (sílabas / palabras / pseudopalabras por
 estructura, 11 bancos) → **Lee la palabra** (12 palabras, una por una) → **¿A qué jugamos?** → juego.
 Los 4 juegos usan las mismas 12 palabras.
 
@@ -56,7 +56,7 @@ src/games/comun/   Reglas/consignas, velocidades, JuegoArcade (pantalla de Baske
 src/games/basket|crash/  Escenas Phaser       src/games/turbo|memoria/  React
 src/sesion/        Selectores, presentación, Sesion, progreso (niveles, disfraces, medallas)
 src/panel/Ajustes.tsx    src/data/ (db.ts IndexedDB, actualizacion.ts PWA)    src/ui/ (tema, estilos.css, letras)
-docs/              Un documento por entrega (01 diseño … 07 Turbo en movimiento)
+docs/              Un documento por entrega (01 diseño … 08 evaluación inicial)
 ```
 
 Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `iniciar.cmd`):
@@ -84,7 +84,10 @@ Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `in
 
 ## Pendiente / ideas
 
-- Respuestas de Fran marcadas [CONFIRMAR] en `docs/03` a `docs/06`.
+- Respuestas de Fran marcadas [CONFIRMAR] en `docs/03` a `docs/06` y `docs/08`.
+- Nota de Fran (13 dic 2026), en lista: más palabras, palabras acordes al curso, más medallas, perfiles por niño,
+  y que la app escuche al niño y detecte si leyó bien (reconocimiento de voz: poco fiable en pseudopalabras y
+  el audio puede pasar por Apple; idea: la app propone ✓/✗ y la fono corrige).
 - Ideas no elegidas aún (docs/04): más disfraces, ronda especial cada 3 niveles, escenarios por curso
   ("mundos"), juego "Detective" (oración → dibujo, requiere pictogramas ARASAAC).
 - Las fases originales de evaluación inicial, métricas e informes PDF quedaron sin base al quitar

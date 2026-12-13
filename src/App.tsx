@@ -2,13 +2,18 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { leerPreferencias, PREFERENCIAS_INICIALES } from './data/db';
 import { Ajustes } from './panel/Ajustes';
+import { EvaluacionUbicacion } from './sesion/EvaluacionUbicacion';
 import { SelectorContenido } from './sesion/SelectorContenido';
 import { SelectorCurso } from './sesion/SelectorCurso';
 import { progresoInicial } from './sesion/progreso';
 import { Sesion } from './sesion/Sesion';
 import { TEMAS, tramoDeCurso, variablesCss } from './ui/tema';
 
-type Pantalla = { tipo: 'cursos' } | { tipo: 'contenidos'; curso: number } | { tipo: 'sesion'; curso: number; nivel: number };
+type Pantalla =
+  | { tipo: 'cursos' }
+  | { tipo: 'contenidos'; curso: number }
+  | { tipo: 'ubicacion'; curso: number }
+  | { tipo: 'sesion'; curso: number; nivel: number };
 
 export function App() {
   const [pantalla, setPantalla] = useState<Pantalla>({ tipo: 'cursos' });
@@ -29,10 +34,19 @@ export function App() {
             curso={pantalla.curso}
             tema={tema}
             alElegir={(nivel) => setPantalla({ tipo: 'sesion', curso: pantalla.curso, nivel })}
+            alUbicar={() => setPantalla({ tipo: 'ubicacion', curso: pantalla.curso })}
             alVolver={() => {
               setProgreso(progresoInicial());
               setPantalla({ tipo: 'cursos' });
             }}
+          />
+        )}
+        {pantalla.tipo === 'ubicacion' && (
+          <EvaluacionUbicacion
+            curso={pantalla.curso}
+            colorearLetras={preferencias.colorearLetras}
+            alJugar={(nivel) => setPantalla({ tipo: 'sesion', curso: pantalla.curso, nivel })}
+            alVolver={() => setPantalla({ tipo: 'contenidos', curso: pantalla.curso })}
           />
         )}
         {pantalla.tipo === 'sesion' && (

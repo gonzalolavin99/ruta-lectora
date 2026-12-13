@@ -35,6 +35,7 @@ versiones nuevas sola al abrirla, al volver a ella y cada hora.
 | `docs/05-memoria-y-medallas.md` | Juego Memoria y medallas de la sesión |
 | `docs/06-turbo-carrera.md` | Turbo como carrera contra un rival, con podio |
 | `docs/07-turbo-en-movimiento.md` | Turbo: los dos corredores y el paisaje en movimiento, celebración al ganar |
+| `docs/08-evaluacion-inicial.md` | Fase 5: evaluación inicial de ubicación (🧭 Ubicar nivel) |
 | `docs/estilos-por-tramo.html` | Colores y letra de cada tramo |
 
 ## Fases
@@ -43,7 +44,7 @@ versiones nuevas sola al abrirla, al volver a ella y cada hora.
 2. ✅ Motor base + Basket, con selección por curso y presentación de palabras
 3. ✅ Turbo (modo voz alta con marcación de la fono, y modo "elige la palabra") *(a probar por Fran)*
 4. ✅ Crash *(a probar por Fran)*
-5. Evaluación inicial de ubicación
+5. ✅ Evaluación inicial de ubicación *(a probar por Fran)*
 6. Panel de la fonoaudióloga, respaldo e informes PDF
 7. Comprensión y funciones ejecutivas en las mecánicas
 8. Recompensas, avatar y misiones

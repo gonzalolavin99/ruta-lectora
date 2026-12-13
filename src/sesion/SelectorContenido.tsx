@@ -6,6 +6,7 @@ interface Props {
   curso: number;
   tema: Tema;
   alElegir: (nivel: number) => void;
+  alUbicar: () => void;
   alVolver: () => void;
 }
 
@@ -16,7 +17,7 @@ const GRUPOS: { tipo: Estimulo['tipo']; titulo: string }[] = [
 ];
 
 // Dentro del curso: qué se va a trabajar hoy con el niño.
-export function SelectorContenido({ curso, tema, alElegir, alVolver }: Props) {
+export function SelectorContenido({ curso, tema, alElegir, alUbicar, alVolver }: Props) {
   const bancos = nivelesDisponibles('decodificacion');
 
   return (
@@ -27,6 +28,9 @@ export function SelectorContenido({ curso, tema, alElegir, alVolver }: Props) {
           {tema.tramo === 'explorar' && <Kiltro tamano={72} />}
           <h1 className="titulo">{curso}° básico</h1>
         </div>
+        <button className="boton boton-secundario" onClick={alUbicar} title="El niño lee en voz alta y la app sugiere el nivel">
+          <span aria-hidden>🧭</span> Ubicar nivel
+        </button>
       </header>
 
       <main className="contenidos">
