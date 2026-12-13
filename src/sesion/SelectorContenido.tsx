@@ -1,4 +1,4 @@
-import { nivelesDisponibles, tipoDeBanco, type Banco, type Estimulo } from '../engine/contenido';
+import { estimulosParaCurso, nivelesDisponibles, tipoDeBanco, type Banco, type Estimulo } from '../engine/contenido';
 import { Kiltro } from '../ui/Kiltro';
 import type { Tema } from '../ui/tema';
 
@@ -42,7 +42,7 @@ export function SelectorContenido({ curso, tema, alElegir, alUbicar, alVolver }:
               {bancos
                 .filter((b) => tipoDeBanco(b) === g.tipo)
                 .map((b) => (
-                  <TarjetaContenido key={b.nivel} banco={b} alElegir={() => alElegir(b.nivel)} />
+                  <TarjetaContenido key={b.nivel} banco={b} curso={curso} alElegir={() => alElegir(b.nivel)} />
                 ))}
             </section>
           ))}
@@ -52,8 +52,13 @@ export function SelectorContenido({ curso, tema, alElegir, alUbicar, alVolver }:
   );
 }
 
-function TarjetaContenido({ banco, alElegir }: { banco: Banco; alElegir: () => void }) {
-  const ejemplos = banco.estimulos.slice(0, 3).map((e) => e.texto).join(', ');
+function TarjetaContenido({ banco, curso, alElegir }: { banco: Banco; curso: number; alElegir: () => void }) {
+  // Ejemplos del tramo del curso primero (docs/10).
+  const ejemplos = [...estimulosParaCurso(banco.estimulos, curso)]
+    .sort((a, b) => (b.curso ?? 0) - (a.curso ?? 0))
+    .slice(0, 3)
+    .map((e) => e.texto)
+    .join(', ');
   return (
     <button className="tarjeta-contenido" onClick={alElegir} title={banco.titulo}>
       <span className="contenido-nombre">{banco.nombreCorto}</span>
