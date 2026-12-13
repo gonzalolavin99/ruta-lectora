@@ -78,7 +78,7 @@ describe('perfiles de niños (guardado en el aparato)', () => {
     await guardarProgresoNino(n.id, progreso);
     await guardarVelocidadNino(n.id, 'turbo', 5, true);
     await guardarVelocidadNino(n.id, 'basket', 2, false);
-    await guardarUbicacionNino(n.id, 7);
+    await guardarUbicacionNino(n.id, { nivel: 7, pasos: [{ nivel: 7, bien: 7, total: 10, errores: ['pato', 'mesa', 'sapo'], segundos: 2.1 }] });
     await guardarUltimaLista(n.id, 5);
     const guardado = (await db.ninos.get(n.id))!;
     expect(progresoDe(guardado).estrellas).toBe(3);
@@ -86,6 +86,7 @@ describe('perfiles de niños (guardado en el aparato)', () => {
     expect(guardado.velocidades).toEqual({ turbo: 5, basket: 2 });
     expect(guardado.velocidadesFijas).toEqual({ turbo: true, basket: false });
     expect(guardado.ubicacion?.nivel).toBe(7);
+    expect(guardado.ubicacion?.pasos?.[0]).toMatchObject({ bien: 7, total: 10, errores: ['pato', 'mesa', 'sapo'] });
     expect(guardado.ultimaLista).toBe(5);
   });
 });

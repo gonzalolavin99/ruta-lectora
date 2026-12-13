@@ -2,16 +2,26 @@
 //
 // El niño lee en voz alta y la fonoaudióloga marca ✓ / ✗. Se recorren los bancos de
 // decodificación en orden (1 = más fácil, 11 = más difícil) como una escalera:
-//   - Cada paso prueba un nivel con hasta 5 palabras.
-//   - 4 bien → el nivel está logrado y se sube al siguiente.
-//   - 2 errores → el nivel queda "por trabajar" (ya no puede llegar a 4 de 5) y se baja uno.
+//   - Cada paso prueba un nivel con hasta 10 palabras (pedido de Fran, 13 dic 2026).
+//   - 8 bien (80 %) → el nivel está logrado y se sube al siguiente.
+//   - 3 errores → el nivel queda "por trabajar" (ya no puede llegar a 8 de 10) y se baja uno.
+//   Si un banco tuviera menos palabras, se usa el mismo 80 % sobre las que haya.
 //   - Termina al encontrar el primer nivel por trabajar cuyo nivel anterior está logrado
 //     (o que es el nivel 1). Ese es el nivel sugerido.
 // Los números marcados [CONFIRMAR] en el doc son decisiones clínicas pendientes de Fran.
 
-export const PALABRAS_POR_PASO = 5;
-export const ACIERTOS_PARA_LOGRAR = 4;
-export const ERRORES_PARA_TRABAJAR = PALABRAS_POR_PASO - ACIERTOS_PARA_LOGRAR + 1; // 2
+export const PALABRAS_POR_PASO = 10;
+export const PROPORCION_PARA_LOGRAR = 0.8;
+
+/** Aciertos necesarios para lograr un nivel probado con `total` palabras (10 → 8). */
+export function aciertosParaLograr(total = PALABRAS_POR_PASO): number {
+  return Math.ceil(total * PROPORCION_PARA_LOGRAR - 1e-9);
+}
+
+/** Errores que dejan el nivel "por trabajar" (10 → 3). */
+export function erroresParaTrabajar(total = PALABRAS_POR_PASO): number {
+  return total - aciertosParaLograr(total) + 1;
+}
 
 /** Dónde parte la escalera según el curso. [CONFIRMAR] */
 export function nivelDePartida(curso: number): number {
@@ -30,16 +40,22 @@ export interface Respuesta {
 export interface Paso {
   nivel: number;
   respuestas: Respuesta[];
+  total?: number; // palabras que tenía el paso (si falta, PALABRAS_POR_PASO)
 }
 
 export type EstadoPaso = 'sigue' | 'logrado' | 'trabajar';
 
-export function estadoPaso(respuestas: Pick<Respuesta, 'correcta'>[]): EstadoPaso {
+export function estadoPaso(respuestas: Pick<Respuesta, 'correcta'>[], total = PALABRAS_POR_PASO): EstadoPaso {
   const bien = respuestas.filter((r) => r.correcta).length;
   const mal = respuestas.length - bien;
-  if (bien >= ACIERTOS_PARA_LOGRAR) return 'logrado';
-  if (mal >= ERRORES_PARA_TRABAJAR) return 'trabajar';
+  if (bien >= aciertosParaLograr(total)) return 'logrado';
+  if (mal >= erroresParaTrabajar(total)) return 'trabajar';
   return 'sigue';
+}
+
+/** Estado de un paso ya guardado (usa su propio total de palabras). */
+export function estadoDe(p: Paso): EstadoPaso {
+  return estadoPaso(p.respuestas, p.total);
 }
 
 export type Siguiente =
@@ -56,7 +72,7 @@ export function siguientePaso(pasos: Paso[], partida: number, min: number, max: 
   const logrados = new Set<number>();
   const porTrabajar = new Set<number>();
   for (const p of pasos) {
-    const e = estadoPaso(p.respuestas);
+    const e = estadoDe(p);
     if (e === 'logrado') logrados.add(p.nivel);
     if (e === 'trabajar') porTrabajar.add(p.nivel);
   }
@@ -75,8 +91,8 @@ export function siguientePaso(pasos: Paso[], partida: number, min: number, max: 
  * por trabajar; si no hay ninguno, el siguiente al más alto logrado.
  */
 export function sugerenciaParcial(pasos: Paso[], partida: number, min: number, max: number): number {
-  const terminados = pasos.filter((p) => estadoPaso(p.respuestas) !== 'sigue');
-  const trabajar = terminados.filter((p) => estadoPaso(p.respuestas) === 'trabajar').map((p) => p.nivel);
+  const terminados = pasos.filter((p) => estadoDe(p) !== 'sigue');
+  const trabajar = terminados.filter((p) => estadoDe(p) === 'trabajar').map((p) => p.nivel);
   if (trabajar.length) return Math.min(...trabajar);
   const logrados = terminados.map((p) => p.nivel);
   if (logrados.length) return Math.min(max, Math.max(...logrados) + 1);

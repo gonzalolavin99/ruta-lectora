@@ -3,9 +3,9 @@
 // se recomienda usar un apodo o iniciales, nunca el nombre completo.
 
 import { progresoInicial, type ProgresoSesion } from '../sesion/progreso';
-import { db, type Nino } from './db';
+import { db, type Nino, type ResultadoUbicacion } from './db';
 
-export type { Nino };
+export type { Nino, ResultadoUbicacion };
 
 export const EMOJIS_NINO = ['🦊', '🐼', '🐯', '🐸', '🦁', '🐨', '🐙', '🦄', '🐶', '🐱', '🐵', '🐧'];
 
@@ -80,8 +80,8 @@ export async function guardarVelocidadNino(id: string, juego: string, velocidad:
   });
 }
 
-export async function guardarUbicacionNino(id: string, nivel: number): Promise<void> {
-  await db.ninos.update(id, { ubicacion: { nivel, fecha: Date.now() } });
+export async function guardarUbicacionNino(id: string, resultado: Omit<ResultadoUbicacion, 'fecha'>): Promise<void> {
+  await db.ninos.update(id, { ubicacion: { ...resultado, fecha: Date.now() } });
 }
 
 export async function guardarUltimaLista(id: string, nivel: number): Promise<void> {

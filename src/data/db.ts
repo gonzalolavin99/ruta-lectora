@@ -21,6 +21,14 @@ interface Ajuste {
 }
 
 /** Perfil de un niño. Solo apodo o iniciales: nada que identifique al niño fuera de la consulta. */
+/** Resultado de "Ubicar nivel" guardado en el perfil (docs/08). `pasos` existe desde dic 2026. */
+export interface ResultadoUbicacion {
+  nivel: number; // nivel sugerido
+  fecha: number;
+  parcial?: boolean; // se terminó antes
+  pasos?: { nivel: number; bien: number; total: number; errores: string[]; segundos: number }[];
+}
+
 export interface Nino {
   id: string;
   apodo: string;
@@ -29,7 +37,7 @@ export interface Nino {
   progreso: ProgresoSesion; // estrellas, nivel, disfraces y medallas (siguen de una sesión a otra)
   velocidades: Record<string, number>; // por juego
   velocidadesFijas: Record<string, boolean>;
-  ubicacion?: { nivel: number; fecha: number }; // último resultado de "Ubicar nivel"
+  ubicacion?: ResultadoUbicacion; // último resultado de "Ubicar nivel"
   ultimaLista?: number; // última lista que leyó
   creado: number;
   ultimaVez: number;

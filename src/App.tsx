@@ -73,8 +73,8 @@ export function App() {
         {pantalla.tipo === 'ubicacion' && (
           <EvaluacionUbicacion
             curso={pantalla.curso}
-            colorearLetras={preferencias.colorearLetras}
-            alResultado={ninoId ? (nivel) => void guardarUbicacionNino(ninoId, nivel) : undefined}
+            apodo={nino?.apodo}
+            alResultado={ninoId ? (r) => void guardarUbicacionNino(ninoId, r) : undefined}
             alJugar={(nivel) => jugar(pantalla.curso, nivel)}
             alVolver={() => setPantalla({ tipo: 'contenidos', curso: pantalla.curso })}
           />

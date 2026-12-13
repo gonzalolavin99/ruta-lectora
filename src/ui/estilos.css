@@ -687,3 +687,9 @@ button:disabled { opacity: .4; cursor: default; }
 .ubicacion-trabajar { color: #B0433A; font-weight: 700; white-space: nowrap; }
 .ubicacion-errores { opacity: .9; }
 .ubicacion-tiempo { white-space: nowrap; opacity: .75; text-align: right !important; }
+
+/* Resultado de Ubicar nivel guardado en el perfil (docs/08) */
+.ubicacion-guardado { margin: 0; font-size: 16px; text-align: center; opacity: .75; }
+.fila-nino-ubicacion { margin: -4px 0 6px 34px; font-size: 15px; }
+.fila-nino-ubicacion ul { margin: 4px 0 0; padding-left: 18px; }
+.boton-enlace { background: none; border: none; padding: 2px 0; font: inherit; color: inherit; cursor: pointer; text-align: left; opacity: .85; }

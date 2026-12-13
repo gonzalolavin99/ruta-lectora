@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  aciertosParaLograr,
   elegirParaPaso,
+  erroresParaTrabajar,
   estadoPaso,
+  PALABRAS_POR_PASO,
   nivelDePartida,
   segundosPromedio,
   siguientePaso,
@@ -10,18 +13,27 @@ import {
 } from './ubicacion';
 
 const r = (correcta: boolean) => ({ texto: 'x', correcta, ms: 1000 });
-const logrado = (nivel: number): Paso => ({ nivel, respuestas: [r(true), r(true), r(true), r(true)] });
-const trabajar = (nivel: number): Paso => ({ nivel, respuestas: [r(true), r(false), r(false)] });
+const n = (k: number, correcta: boolean) => Array.from({ length: k }, () => r(correcta));
+const logrado = (nivel: number): Paso => ({ nivel, respuestas: n(8, true) });
+const trabajar = (nivel: number): Paso => ({ nivel, respuestas: [r(true), ...n(3, false)] });
 
 describe('estado de un paso', () => {
-  it('4 bien es logrado, aunque haya un error', () => {
-    expect(estadoPaso([r(true), r(false), r(true), r(true), r(true)])).toBe('logrado');
+  it('10 palabras por nivel: 8 bien es logrado, aunque haya 2 errores', () => {
+    expect(PALABRAS_POR_PASO).toBe(10);
+    expect(estadoPaso([...n(2, false), ...n(8, true)])).toBe('logrado');
   });
-  it('2 errores es por trabajar', () => {
-    expect(estadoPaso([r(false), r(false)])).toBe('trabajar');
+  it('3 errores es por trabajar', () => {
+    expect(estadoPaso(n(3, false))).toBe('trabajar');
+    expect(estadoPaso([...n(7, true), ...n(2, false)])).toBe('sigue');
   });
   it('sigue mientras no se decide', () => {
     expect(estadoPaso([r(true), r(false), r(true)])).toBe('sigue');
+  });
+  it('con menos palabras usa el mismo 80 %', () => {
+    expect(aciertosParaLograr(5)).toBe(4);
+    expect(erroresParaTrabajar(5)).toBe(2);
+    expect(estadoPaso(n(4, true), 5)).toBe('logrado');
+    expect(estadoPaso(n(2, false), 5)).toBe('trabajar');
   });
 });
 
@@ -61,10 +73,10 @@ describe('terminar antes', () => {
 
 describe('palabras del paso', () => {
   it('no repite ni usa las ya leídas', () => {
-    const banco = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((texto) => ({ texto }));
+    const banco = 'abcdefghijklmn'.split('').map((texto) => ({ texto }));
     const elegidas = elegirParaPaso(banco, new Set(['a', 'b']));
-    expect(elegidas).toHaveLength(5);
-    expect(new Set(elegidas.map((e) => e.texto)).size).toBe(5);
+    expect(elegidas).toHaveLength(10);
+    expect(new Set(elegidas.map((e) => e.texto)).size).toBe(10);
     expect(elegidas.some((e) => e.texto === 'a' || e.texto === 'b')).toBe(false);
   });
   it('promedio de segundos', () => {

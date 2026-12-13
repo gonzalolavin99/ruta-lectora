@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { forzarActualizacion, VERSION } from '../data/actualizacion';
 import { guardarPreferencias, type Preferencias } from '../data/db';
+import { nivelesDisponibles, tipoDeBanco } from '../engine/contenido';
 import { borrarNino, cambiarNino, type Nino } from '../data/ninos';
 import { nivelDe } from '../sesion/progreso';
 import { COLORES_LETRA } from '../ui/letras';
@@ -68,9 +69,19 @@ export function Ajustes({ preferencias, ninos, alCerrar }: Props) {
   );
 }
 
+const TIPO_CORTO = { silaba: 'sílabas', palabra: 'palabras', pseudopalabra: 'pseudopalabras' } as const;
+
+function nombreDeNivel(nivel: number): string {
+  const b = nivelesDisponibles('decodificacion').find((x) => x.nivel === nivel);
+  return b ? `${b.nombreCorto} · ${TIPO_CORTO[tipoDeBanco(b)]}` : `nivel ${nivel}`;
+}
+
 function FilaNino({ nino }: { nino: Nino }) {
   const [confirmando, setConfirmando] = useState(false);
+  const [verUbicacion, setVerUbicacion] = useState(false);
+  const u = nino.ubicacion;
   return (
+    <>
     <div className="fila-nino">
       <span className="fila-nino-nombre">
         <span aria-hidden>{nino.emoji}</span> {nino.apodo}
@@ -92,5 +103,23 @@ function FilaNino({ nino }: { nino: Nino }) {
         <button className="boton boton-secundario boton-chico" onClick={() => setConfirmando(true)} aria-label={`Borrar a ${nino.apodo}`}>🗑️</button>
       )}
     </div>
+    {u && (
+      <div className="fila-nino-ubicacion">
+        <button className="boton-enlace" onClick={() => setVerUbicacion(!verUbicacion)} aria-expanded={verUbicacion}>
+          🧭 {nombreDeNivel(u.nivel)} · {new Date(u.fecha).toLocaleDateString('es-CL', { day: 'numeric', month: 'short' })}
+          {u.parcial ? ' (terminada antes)' : ''} {u.pasos?.length ? (verUbicacion ? '▲' : '▼') : ''}
+        </button>
+        {verUbicacion && u.pasos && (
+          <ul>
+            {u.pasos.map((p) => (
+              <li key={p.nivel}>
+                {nombreDeNivel(p.nivel)}: {p.bien}/{p.total} · {p.segundos.toLocaleString('es-CL')} s{p.errores.length ? ` · ✗ ${p.errores.join(', ')}` : ''}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    )}
+    </>
   );
 }

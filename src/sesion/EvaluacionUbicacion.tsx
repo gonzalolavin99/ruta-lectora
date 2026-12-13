@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { estimulosParaCurso, nivelesDisponibles, tipoDeBanco, type Banco, type Estimulo } from '../engine/contenido';
+import type { ResultadoUbicacion } from '../data/db';
 import {
   elegirParaPaso,
+  estadoDe,
   estadoPaso,
   nivelDePartida,
   segundosPromedio,
@@ -13,9 +15,9 @@ import { PalabraColoreada } from '../ui/PalabraColoreada';
 
 interface Props {
   curso: number;
-  colorearLetras: boolean;
+  apodo?: string; // niño elegido (si hay perfil)
   alJugar: (nivel: number) => void;
-  alResultado?: (nivel: number) => void; // con perfil, se guarda el nivel sugerido (docs/11)
+  alResultado?: (r: Omit<ResultadoUbicacion, 'fecha'>) => void; // con perfil, se guarda el resultado (docs/08, docs/11)
   alVolver: () => void;
 }
 
@@ -41,8 +43,9 @@ interface Estado {
 
 // Evaluación de ubicación (fase 5): el niño lee en voz alta, la fono marca ✓ / ✗,
 // y la app sube o baja de nivel hasta encontrar dónde conviene trabajar.
-// Sin perfil no se guarda nada; con perfil se guarda el nivel sugerido.
-export function EvaluacionUbicacion({ curso, colorearLetras, alJugar, alResultado, alVolver }: Props) {
+// Sin perfil no se guarda nada; con perfil se guarda el resultado completo.
+// Los colores de p/b/d van siempre apagados aquí (pedido de Fran, 13 dic 2026).
+export function EvaluacionUbicacion({ curso, apodo, alJugar, alResultado, alVolver }: Props) {
   const bancos = useMemo(() => nivelesDisponibles('decodificacion'), []);
   const min = bancos[0].nivel;
   const max = bancos[bancos.length - 1].nivel;
@@ -74,9 +77,19 @@ export function EvaluacionUbicacion({ curso, colorearLetras, alJugar, alResultad
   useEffect(() => {
     if (resultado && !avisado.current) {
       avisado.current = true;
-      alResultado?.(resultado.nivel);
+      alResultado?.({
+        nivel: resultado.nivel,
+        parcial: resultado.parcial,
+        pasos: hechos.map((p) => ({
+          nivel: p.nivel,
+          bien: p.respuestas.filter((x) => x.correcta).length,
+          total: p.respuestas.length,
+          errores: p.respuestas.filter((x) => !x.correcta).map((x) => x.texto),
+          segundos: segundosPromedio(p.respuestas),
+        })),
+      });
     }
-  }, [resultado, alResultado]);
+  }, [resultado, hechos, alResultado]);
 
   const marcar = useCallback(
     (correcta: boolean) => {
@@ -85,11 +98,11 @@ export function EvaluacionUbicacion({ curso, colorearLetras, alJugar, alResultad
       inicio.current = performance.now();
       const respuestas = [...actual.respuestas, { texto: palabra.texto, correcta, ms }];
       const quedan = respuestas.length < actual.palabras.length;
-      if (estadoPaso(respuestas) === 'sigue' && quedan) {
+      if (estadoPaso(respuestas, actual.palabras.length) === 'sigue' && quedan) {
         setEstado({ ...estado, actual: { ...actual, respuestas } });
         return;
       }
-      const pasos = [...hechos, { nivel: actual.nivel, respuestas }];
+      const pasos = [...hechos, { nivel: actual.nivel, respuestas, total: actual.palabras.length }];
       const sig = siguientePaso(pasos, partida, min, max);
       if (sig.tipo === 'listo') {
         setEstado({ hechos: pasos, actual: null, resultado: { nivel: sig.nivelSugerido, dominaTodo: sig.dominaTodo, parcial: false } });
@@ -101,7 +114,7 @@ export function EvaluacionUbicacion({ curso, colorearLetras, alJugar, alResultad
   );
 
   const terminar = () => {
-    const pasos = actual && actual.respuestas.length ? [...hechos, { nivel: actual.nivel, respuestas: actual.respuestas }] : hechos;
+    const pasos = actual && actual.respuestas.length ? [...hechos, { nivel: actual.nivel, respuestas: actual.respuestas, total: actual.palabras.length }] : hechos;
     setEstado({ hechos: pasos, actual: null, resultado: { nivel: sugerenciaParcial(pasos, partida, min, max), dominaTodo: false, parcial: true } });
   };
 
@@ -147,7 +160,7 @@ export function EvaluacionUbicacion({ curso, colorearLetras, alJugar, alResultad
               <table className="ubicacion-tabla">
                 <tbody>
                   {hechos.map((p) => {
-                    const e = estadoPaso(p.respuestas);
+                    const e = estadoDe(p);
                     const bien = p.respuestas.filter((x) => x.correcta).length;
                     const errores = p.respuestas.filter((x) => !x.correcta).map((x) => x.texto);
                     return (
@@ -164,6 +177,9 @@ export function EvaluacionUbicacion({ curso, colorearLetras, alJugar, alResultad
                 </tbody>
               </table>
             )}
+            <p className="ubicacion-guardado">
+              {apodo ? `Guardado en el perfil de ${apodo}.` : 'Sin perfil: este resultado no se guarda.'}
+            </p>
             <div className="fila">
               <button className="boton boton-grande" onClick={() => alJugar(resultado.nivel)}>Jugar con este nivel ▶</button>
               <button className="boton boton-secundario" onClick={alVolver}>Elegir otro</button>
@@ -194,7 +210,7 @@ export function EvaluacionUbicacion({ curso, colorearLetras, alJugar, alResultad
         <p className="titulo-seccion">Lee en voz alta</p>
         <div key={palabra.id} className="tarjeta-palabra ubicacion-palabra">
           <span>
-            <PalabraColoreada texto={palabra.texto} activo={colorearLetras} />
+            <PalabraColoreada texto={palabra.texto} activo={false} />
           </span>
         </div>
       </main>
