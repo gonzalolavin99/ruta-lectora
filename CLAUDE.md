@@ -40,7 +40,7 @@ Comunes:
 - **p roja, b azul, d verde** en todo lo que se lee (apagable en Ajustes).
 - **Niveles de la sesión**: 1–3 ⭐ por ronda, nivel cada 3 ⭐, desbloquea disfraces
   (`src/sesion/progreso.ts`). **Medallas**: Todo terreno (4 juegos), En racha (3 rondas ⭐⭐⭐),
-  Gran lector (3 listas). Solo motivación; no cambian la dificultad. Se reinician al volver a cursos.
+  Gran lector (3 listas) y 6 más (docs/09). Solo motivación; no cambian la dificultad. Se reinician al volver a cursos.
 - **Sin perfiles** (Fran los eliminó): solo se guardan en IndexedDB letra, colores, sonido y
   velocidades. Sin servidor de datos.
 - Sonidos (swish, pop) generados con Web Audio: sin archivos ni copyright.
@@ -56,7 +56,7 @@ src/games/comun/   Reglas/consignas, velocidades, JuegoArcade (pantalla de Baske
 src/games/basket|crash/  Escenas Phaser       src/games/turbo|memoria/  React
 src/sesion/        Selectores, presentación, Sesion, progreso (niveles, disfraces, medallas)
 src/panel/Ajustes.tsx    src/data/ (db.ts IndexedDB, actualizacion.ts PWA)    src/ui/ (tema, estilos.css, letras)
-docs/              Un documento por entrega (01 diseño … 08 evaluación inicial)
+docs/              Un documento por entrega (01 diseño … 09 más medallas)
 ```
 
 Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `iniciar.cmd`):
@@ -85,7 +85,7 @@ Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `in
 ## Pendiente / ideas
 
 - Respuestas de Fran marcadas [CONFIRMAR] en `docs/03` a `docs/06` y `docs/08`.
-- Nota de Fran (13 dic 2026), en lista: más palabras, palabras acordes al curso, más medallas, perfiles por niño,
+- Nota de Fran (13 dic 2026), en lista: más palabras, palabras acordes al curso, más medallas (✅ docs/09), perfiles por niño,
   y que la app escuche al niño y detecte si leyó bien (reconocimiento de voz: poco fiable en pseudopalabras y
   el audio puede pasar por Apple; idea: la app propone ✓/✗ y la fono corrige).
 - Ideas no elegidas aún (docs/04): más disfraces, ronda especial cada 3 niveles, escenarios por curso

@@ -9,7 +9,7 @@ import { Memoria } from '../games/memoria/Memoria';
 import { Turbo } from '../games/turbo/Turbo';
 import type { Tema } from '../ui/tema';
 import { Presentacion } from './Presentacion';
-import { MEDALLAS, registrarLectura, registrarRonda, type Medalla, type ProgresoSesion } from './progreso';
+import { elegirDisfraz, MEDALLAS, registrarLectura, registrarRonda, type Medalla, type ProgresoSesion } from './progreso';
 import { SelectorJuego, type Juego } from './SelectorJuego';
 
 interface Props {
@@ -108,7 +108,7 @@ export function Sesion({ curso, nivel, tema, preferencias, progreso, alCambiarPr
     estrellasSesion: estrellas,
     alSumarEstrellas: (n) => alCambiarProgreso((p) => registrarRonda(p, juego, n)),
     disfraz: disfraces[juego],
-    alElegirDisfraz: (id) => alCambiarProgreso((p) => ({ ...p, disfraces: { ...p.disfraces, [juego]: id } })),
+    alElegirDisfraz: (id) => alCambiarProgreso((p) => elegirDisfraz(p, juego, id)),
     alOtroJuego: () => setFase({ tipo: 'elegir' }),
     alPalabrasNuevas: () => {
       setRonda(nuevaRonda(banco, ronda.regla));

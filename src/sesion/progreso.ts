@@ -55,6 +55,13 @@ export const MEDALLAS: Medalla[] = [
   { id: 'todo-terreno', nombre: 'Todo terreno', emoji: '🏅', descripcion: 'Jugó los 4 juegos' },
   { id: 'racha', nombre: 'En racha', emoji: '🔥', descripcion: '3 rondas seguidas con 3 estrellas' },
   { id: 'lector', nombre: 'Gran lector', emoji: '📚', descripcion: 'Leyó 3 listas de palabras' },
+  // Medallas nuevas (dic 2026, pedido de Fran "más medallas"). Condiciones [CONFIRMAR] en docs/09.
+  { id: 'perfecto', nombre: 'Perfecto', emoji: '⭐', descripcion: 'Una ronda con 3 estrellas' },
+  { id: 'subiendo', nombre: 'Subiendo', emoji: '🚀', descripcion: 'Llegó al nivel 3' },
+  { id: 'superestrella', nombre: 'Superestrella', emoji: '🌟', descripcion: 'Llegó al nivel 5' },
+  { id: 'fanatico', nombre: 'Fanático', emoji: '❤️', descripcion: '3 rondas del mismo juego' },
+  { id: 'incansable', nombre: 'Incansable', emoji: '💪', descripcion: 'Jugó 8 rondas' },
+  { id: 'con-estilo', nombre: 'Con estilo', emoji: '🎭', descripcion: 'Se puso un disfraz nuevo' },
 ];
 
 /** Progreso de la sesión con un niño: se reinicia al volver a elegir curso. */
@@ -62,16 +69,22 @@ export interface ProgresoSesion {
   estrellas: number;
   disfraces: Record<JuegoId, string>; // disfraz elegido en cada juego
   juegosJugados: JuegoId[];
+  rondasPorJuego: Record<JuegoId, number>;
+  cambioDisfraz: boolean; // se puso un disfraz distinto del inicial
   racha: number; // rondas seguidas con 3 estrellas
   listasLeidas: number;
   medallas: string[]; // ids, en el orden en que se ganaron
 }
 
+const DISFRACES_INICIALES: Record<JuegoId, string> = { basket: 'basquet', crash: 'burbuja', turbo: 'auto', memoria: 'estrellas' };
+
 export function progresoInicial(): ProgresoSesion {
   return {
     estrellas: 0,
-    disfraces: { basket: 'basquet', crash: 'burbuja', turbo: 'auto', memoria: 'estrellas' },
+    disfraces: { ...DISFRACES_INICIALES },
     juegosJugados: [],
+    rondasPorJuego: { basket: 0, crash: 0, turbo: 0, memoria: 0 },
+    cambioDisfraz: false,
     racha: 0,
     listasLeidas: 0,
     medallas: [],
@@ -87,6 +100,13 @@ function conMedallas(p: ProgresoSesion): ProgresoSesion {
   ganar('todo-terreno', JUEGOS_IDS.every((j) => p.juegosJugados.includes(j)));
   ganar('racha', p.racha >= 3);
   ganar('lector', p.listasLeidas >= 3);
+  ganar('perfecto', p.racha >= 1);
+  ganar('subiendo', nivelDe(p.estrellas) >= 3);
+  ganar('superestrella', nivelDe(p.estrellas) >= 5);
+  const rondas = Object.values(p.rondasPorJuego);
+  ganar('fanatico', rondas.some((n) => n >= 3));
+  ganar('incansable', rondas.reduce((a, n) => a + n, 0) >= 8);
+  ganar('con-estilo', p.cambioDisfraz);
   return nuevas.length ? { ...p, medallas: [...p.medallas, ...nuevas] } : p;
 }
 
@@ -96,7 +116,17 @@ export function registrarRonda(p: ProgresoSesion, juego: JuegoId, estrellas: num
     ...p,
     estrellas: p.estrellas + estrellas,
     juegosJugados: p.juegosJugados.includes(juego) ? p.juegosJugados : [...p.juegosJugados, juego],
+    rondasPorJuego: { ...p.rondasPorJuego, [juego]: p.rondasPorJuego[juego] + 1 },
     racha: estrellas === 3 ? p.racha + 1 : 0,
+  });
+}
+
+/** Al elegir un disfraz en un juego. */
+export function elegirDisfraz(p: ProgresoSesion, juego: JuegoId, id: string): ProgresoSesion {
+  return conMedallas({
+    ...p,
+    disfraces: { ...p.disfraces, [juego]: id },
+    cambioDisfraz: p.cambioDisfraz || id !== DISFRACES_INICIALES[juego],
   });
 }
 

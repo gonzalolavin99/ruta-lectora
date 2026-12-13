@@ -36,6 +36,7 @@ versiones nuevas sola al abrirla, al volver a ella y cada hora.
 | `docs/06-turbo-carrera.md` | Turbo como carrera contra un rival, con podio |
 | `docs/07-turbo-en-movimiento.md` | Turbo: los dos corredores y el paisaje en movimiento, celebración al ganar |
 | `docs/08-evaluacion-inicial.md` | Fase 5: evaluación inicial de ubicación (🧭 Ubicar nivel) |
+| `docs/09-mas-medallas.md` | 6 medallas nuevas (pedido de Fran, dic 2026) |
 | `docs/estilos-por-tramo.html` | Colores y letra de cada tramo |
 
 ## Fases
