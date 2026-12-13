@@ -6,6 +6,8 @@
 // Personajes: auto (carretera), delfín (mar), cohete (espacio). Dos modos:
 //   - "Leo en voz alta": la fonoaudióloga marca ✓ / ✗ (botones grandes abajo o flechas → ← en el Mac).
 //   - "Elijo la palabra": al taparse, el niño elige entre 3 cuál vio.
+// Modo escucha (docs/12, opcional, solo palabras reales): en "voz alta" la app escucha y PROPONE ✓ o ✗
+// (resalta el botón); la fono siempre decide.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { registrarRespuesta, type EstadoAdaptativo } from '../../engine/adaptativo';
@@ -19,6 +21,8 @@ import { VELOCIDAD_MAX, VELOCIDAD_MIN } from '../comun/velocidad';
 import { avanzar, ganador, PASOS_META, type Pasos } from './avance';
 import { Carrera, Podio } from './carrera';
 import { barajar, exposicionMs, opcionesElegir } from './exposicion';
+import { hayReconocimiento, Microfono } from './microfono';
+import { combinar, evaluarEscucha, listaEscuchable, type Sugerencia } from './oido';
 
 type Modo = 'voz' | 'elegir';
 type Fase = 'modo' | 'mostrando' | 'tapada' | 'revision' | 'meta' | 'fin';
@@ -28,6 +32,9 @@ interface Props extends Omit<PropsJuego, 'regla' | 'sonido'> {
 }
 
 const TAMANO_BLOQUE = 10;
+
+// Se recuerda mientras la app esté abierta (al cambiar de juego o de lista no hay que volver a activarlo).
+let escucharRecordado = false;
 
 export function Turbo(props: Props) {
   const { fuente, colorearLetras, palabras, banco, alCambiarVelocidad } = props;
@@ -53,6 +60,14 @@ export function Turbo(props: Props) {
   const [resultado, setResultado] = useState<ResultadoRonda | null>(null);
   const inicioRef = useRef(0);
   const [segundos, setSegundos] = useState(0);
+  const puedeEscuchar = hayReconocimiento();
+  const listaOk = listaEscuchable(palabras);
+  const [escuchar, setEscuchar] = useState(escucharRecordado);
+  const escuchando = escuchar && puedeEscuchar && listaOk && modo === 'voz';
+  const [sugerencia, setSugerencia] = useState<Sugerencia>(null);
+  const [avisoMicrofono, setAvisoMicrofono] = useState(false);
+  const microfonoRef = useRef<Microfono | null>(null);
+  const oirRef = useRef<(alternativas: string[], definitivo: boolean) => void>(() => {});
 
   const palabra = cola[indice % cola.length];
   const familia = FAMILIA_FUENTE[fuente];
@@ -71,7 +86,33 @@ export function Turbo(props: Props) {
     [alCambiarVelocidad],
   );
 
+  const alternarEscuchar = () => {
+    escucharRecordado = !escuchar;
+    setEscuchar(!escuchar);
+    setAvisoMicrofono(false);
+  };
+
+  // El micrófono se enciende dentro del toque en "Leo en voz alta" (Safari lo exige) y se apaga al terminar.
+  const encenderMicrofono = () => {
+    if (!microfonoRef.current) {
+      microfonoRef.current = new Microfono(
+        (alternativas, definitivo) => oirRef.current(alternativas, definitivo),
+        () => {
+          escucharRecordado = false;
+          setEscuchar(false);
+          setAvisoMicrofono(true);
+          setSugerencia(null);
+        },
+      );
+    }
+    microfonoRef.current.iniciar();
+  };
+  const apagarMicrofono = () => microfonoRef.current?.detener();
+  useEffect(() => () => microfonoRef.current?.detener(), []);
+
   const empezar = (m: Modo) => {
+    if (m === 'voz' && escuchar && puedeEscuchar && listaOk) encenderMicrofono();
+    setSugerencia(null);
     setModo(m);
     setCola(barajar(palabras));
     setIndice(0);
@@ -82,6 +123,23 @@ export function Turbo(props: Props) {
     setResultado(null);
     inicioRef.current = performance.now();
     setFase('mostrando');
+  };
+
+  // Modo escucha: cada palabra nueva parte sin sugerencia; se ignora lo oído en el primer instante
+  // (puede ser el final de la palabra anterior).
+  const cambioRef = useRef(0);
+  useEffect(() => {
+    if (fase === 'mostrando') {
+      setSugerencia(null);
+      cambioRef.current = performance.now();
+    }
+    if (fase === 'meta' || fase === 'fin' || fase === 'modo') apagarMicrofono();
+  }, [fase, indice]);
+  oirRef.current = (alternativas, definitivo) => {
+    if (!escuchando || (fase !== 'mostrando' && fase !== 'tapada') || !palabra) return;
+    if (performance.now() - cambioRef.current < 250) return;
+    const nueva = evaluarEscucha(palabra.texto, alternativas, definitivo);
+    setSugerencia((actual) => combinar(actual, nueva));
   };
 
   // Después del tiempo de exposición, la palabra se tapa.
@@ -141,6 +199,7 @@ export function Turbo(props: Props) {
     (correcta: boolean) => {
       if (modo !== 'voz' || (fase !== 'mostrando' && fase !== 'tapada')) return;
       registrar(correcta);
+      setSugerencia(null);
       siguiente();
     },
     [modo, fase, registrar, siguiente],
@@ -183,6 +242,7 @@ export function Turbo(props: Props) {
         <button className="boton-icono" onClick={props.alSalir} aria-label="Salir">✕</button>
         <div className="consigna">
           <span>{modo === 'elegir' ? 'Mira la palabra y elige cuál era' : modo === 'voz' ? 'Lee la palabra en voz alta' : 'Turbo'}</span>
+          {escuchando && enJuego && <span className="escuchando" aria-label="La app está escuchando">👂</span>}
         </div>
         <ControlVelocidad velocidad={velocidad} fija={fija} alCambiar={cambiarVelocidad} alAlternarAuto={alternarAuto} />
         <div className="marcador">
@@ -226,8 +286,13 @@ export function Turbo(props: Props) {
 
         {modo === 'voz' && enJuego && (
           <div className="turbo-fono" aria-label="Botones de la fonoaudióloga">
-            <button className="boton-fono bien" onClick={() => marcar(true)} aria-label="Leyó bien">✓</button>
-            <button className="boton-fono error" onClick={() => marcar(false)} aria-label="Leyó con error">✗</button>
+            {escuchando && sugerencia && (
+              <div className={`turbo-oido ${sugerencia.tipo}`}>
+                {sugerencia.tipo === 'bien' ? '👂 Escuché la palabra: ¿✓?' : `👂 Escuché «${sugerencia.oido}»: ¿✗?`}
+              </div>
+            )}
+            <button className={`boton-fono bien${sugerencia?.tipo === 'bien' ? ' sugerido' : ''}`} onClick={() => marcar(true)} aria-label="Leyó bien">✓</button>
+            <button className={`boton-fono error${sugerencia?.tipo === 'error' ? ' sugerido' : ''}`} onClick={() => marcar(false)} aria-label="Leyó con error">✗</button>
           </div>
         )}
 
@@ -244,6 +309,27 @@ export function Turbo(props: Props) {
                 Bien leída: tú aceleras. Con error: acelera el rival. Gana el primero en llegar a la meta.
                 En "voz alta", la fono marca ✓ / ✗ abajo (o flechas → ← en el Mac).
               </small>
+              {puedeEscuchar && (
+                <div className="opcion-escucha">
+                  <button
+                    className={escuchar && listaOk ? 'boton-chico activa' : 'boton-chico'}
+                    onClick={alternarEscuchar}
+                    disabled={!listaOk}
+                    aria-pressed={escuchar && listaOk}
+                  >
+                    👂 La app escucha: {escuchar && listaOk ? 'sí' : 'no'}
+                  </button>
+                  <small>
+                    {avisoMicrofono
+                      ? 'No pude usar el micrófono. Revisa el permiso del micrófono para esta página.'
+                      : !listaOk
+                        ? 'Solo con listas de palabras reales.'
+                        : escuchar
+                          ? 'En "voz alta" propone ✓ o ✗; tú decides.'
+                          : 'Prueba: propone ✓ o ✗ en "voz alta".'}
+                  </small>
+                </div>
+              )}
             </div>
           </div>
         )}

@@ -405,7 +405,7 @@ button:disabled { opacity: .4; cursor: default; }
 @keyframes fuego { to { transform: scaleX(1.3); } }
 
 /* Botones de la fonoaudióloga (grandes, como en las plataformas que ya usa) */
-.turbo-fono { flex: none; display: flex; width: 100%; border-top: var(--borde); }
+.turbo-fono { flex: none; display: flex; width: 100%; border-top: var(--borde); position: relative; }
 .boton-fono {
   flex: 1; height: 84px; border: 0; color: var(--ink);
   font-size: 52px; font-weight: 700; line-height: 1;
@@ -413,6 +413,22 @@ button:disabled { opacity: .4; cursor: default; }
 .boton-fono.bien { background: #B9F0C9; border-right: var(--borde); }
 .boton-fono.error { background: #F6D6DE; }
 .boton-fono:active { filter: brightness(.92); }
+/* Modo escucha (docs/12): la app resalta el botón que propone; la fono decide. */
+.boton-fono.sugerido { box-shadow: inset 0 0 0 8px var(--ink); animation: sugerido 0.9s ease-in-out infinite alternate; }
+@keyframes sugerido { from { filter: brightness(1); } to { filter: brightness(1.12) saturate(1.3); } }
+.turbo-oido {
+  position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%);
+  max-width: 90%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding: 6px 18px; border: var(--borde); border-radius: 999px;
+  font-size: 22px; font-weight: 700; background: var(--surface); box-shadow: 0 4px 0 var(--ink);
+}
+.turbo-oido.bien { background: #B9F0C9; }
+.turbo-oido.error { background: #F6D6DE; }
+.escuchando { font-size: 30px; animation: sugerido 0.9s ease-in-out infinite alternate; }
+.opcion-escucha { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.opcion-escucha small { font-size: 16px; opacity: .8; }
+.opcion-escucha .boton-chico.activa { background: var(--accent); }
+.opcion-escucha .boton-chico:disabled { opacity: .5; }
 .nota-fono { font-size: 16px; opacity: .8; text-align: center; max-width: 480px; }
 .resumen-turbo { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 32px; }
 .resumen-turbo small { font-family: var(--fuente); font-size: 20px; }
