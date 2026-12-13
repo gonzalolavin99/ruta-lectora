@@ -83,6 +83,7 @@ Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `in
   `document.getAnimations().forEach(a => a.finish())`. Las capturas a veces llegan atrasadas.
 - **Bash del entorno**: heredocs con comillas simples dobles (`''`) rompen el comando; para CSS/JS
   con comillas, escribir el archivo con la herramienta Write.
+- **Micrófono**: `vercel.json` manda `Permissions-Policy`; debe decir `microphone=(self)` o el modo escucha (docs/12) no funciona en producción.
 - Al probar con datos, borrar después la base: `indexedDB.deleteDatabase('ruta-lectora')`.
 
 ## Pendiente / ideas

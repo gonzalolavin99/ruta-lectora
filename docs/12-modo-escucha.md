@@ -33,6 +33,8 @@ En **Turbo**, en la tarjeta "¿Con quién corres?", aparece el botón **"👂 La
 - El reconocimiento lo hace el navegador: en Safari el audio lo procesa **Apple**; en Chrome, **Google**.
   La app **no graba ni guarda** audio ni texto. Lo oído solo se usa para la pastilla y se borra al pasar de palabra.
 - No se guarda nada de esto en el perfil del niño.
+- `vercel.json` permite el micrófono solo a la propia app (`Permissions-Policy: microphone=(self)`);
+  cámara y ubicación siguen bloqueadas.
 
 ## Cómo decide (por dentro)
 
