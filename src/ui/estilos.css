@@ -714,13 +714,16 @@ button:disabled { opacity: .4; cursor: default; }
 .disfraz.premio.elegido { background: #FFC93C; }
 
 .aviso-especial {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 8px 22px; border: var(--borde); border-radius: 20px;
+  display: flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 4px 12px;
+  padding: 6px 20px; border: var(--borde); border-radius: 20px;
   background: linear-gradient(90deg, #FFE9A8, #FFC93C, #FFE9A8); color: var(--ink);
   font-weight: 700; rotate: -1.5deg; box-shadow: var(--sombra-chica);
   animation: brillo-especial 1.6s ease-in-out infinite;
 }
-.aviso-especial strong { font-family: var(--fuente-titulo); font-size: 28px; }
+.aviso-especial strong { font-family: var(--fuente-titulo); font-size: 24px; }
+.disfraces-muchos .disfraz { width: 72px; height: 72px; }
+.disfraces-muchos .disfraz-emoji { font-size: 30px; }
+.disfraces-muchos .disfraz-nombre { font-size: 12px; }
 .aviso-especial-selector {
   margin: 0; padding: 8px 22px; border: var(--borde); border-radius: 999px;
   background: #FFE9A8; font-weight: 700; font-size: 20px; box-shadow: var(--sombra-chica);
@@ -740,9 +743,9 @@ button:disabled { opacity: .4; cursor: default; }
 .ronda-especial .turbo-escena::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
   background-image:
-    radial-gradient(circle, #FFC93C 0 4px, transparent 5px),
-    radial-gradient(circle, #FF6FB5 0 3px, transparent 4px),
-    radial-gradient(circle, #4CC9F0 0 3px, transparent 4px);
+    radial-gradient(circle, #FFC93C 0 7px, transparent 8px),
+    radial-gradient(circle, #FF6FB5 0 5px, transparent 6px),
+    radial-gradient(circle, #4CC9F0 0 5px, transparent 6px);
   background-size: 180px 160px, 230px 210px, 270px 190px;
   background-position: 20px 30px, 120px 90px, 60px 140px;
   animation: destellos 2.4s ease-in-out infinite;
@@ -750,3 +753,13 @@ button:disabled { opacity: .4; cursor: default; }
 }
 @keyframes destellos { 50% { opacity: .35; } }
 .premio-especial { background: #FFC93C; rotate: 2deg; }
+/* Cinta arriba del área de juego, para que se note que la ronda es especial. */
+.ronda-especial .juego-area::before,
+.ronda-especial .turbo-escena::before,
+.ronda-especial .memoria-escena::before {
+  content: "✨ Ronda especial ✨"; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  z-index: 2; pointer-events: none; white-space: nowrap;
+  padding: 4px 18px; border: var(--borde); border-radius: 999px; background: #FFC93C; color: var(--ink);
+  font-family: var(--fuente-titulo); font-size: 20px; box-shadow: var(--sombra-chica);
+}
+.premio-especial span { font-size: 30px; }

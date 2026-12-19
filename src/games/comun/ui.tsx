@@ -64,11 +64,15 @@ export function SelectorDisfraz({
   elegido: string;
   alElegir: (id: string) => void;
 }) {
-  // Primero los de nivel (en orden), después los premios.
+  // Primero los de nivel (en orden), después los premios. De los bloqueados se muestra
+  // solo el próximo de nivel y el próximo premio, para que la tarjeta quepa en el iPad.
   const orden = [...disfraces].sort((a, b) => (a.premio ?? 0) - (b.premio ?? 0) || a.nivel - b.nivel);
+  const proximoNivel = orden.find((d) => !d.premio && !disfrazDesbloqueado(d, nivel, especiales));
+  const proximoPremio = orden.find((d) => d.premio && !disfrazDesbloqueado(d, nivel, especiales));
+  const visibles = orden.filter((d) => disfrazDesbloqueado(d, nivel, especiales) || d === proximoNivel || d === proximoPremio);
   return (
-    <div className="disfraces" role="radiogroup" aria-label="Elige tu personaje">
-      {orden.map((d) => {
+    <div className={visibles.length > 6 ? 'disfraces disfraces-muchos' : 'disfraces'} role="radiogroup" aria-label="Elige tu personaje">
+      {visibles.map((d) => {
         const bloqueado = !disfrazDesbloqueado(d, nivel, especiales);
         const candado = d.premio ? '🎁' : '🔒';
         const falta = d.premio ? 'Especial' : `Nivel ${d.nivel}`;
@@ -150,8 +154,8 @@ export function IconoBurbuja() {
 export function AvisoEspecial() {
   return (
     <div className="aviso-especial" role="status">
-      <strong>✨ ¡Ronda especial! ✨</strong>
-      <span>Termínala y ganas un premio sorpresa 🎁</span>
+      <strong>✨ ¡Ronda especial!</strong>
+      <span>Termínala y ganas un premio 🎁</span>
     </div>
   );
 }
