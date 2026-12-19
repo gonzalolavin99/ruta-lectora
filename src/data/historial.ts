@@ -18,8 +18,8 @@ export interface FinRonda {
   segundos?: number;
 }
 
-export const NOMBRE_JUEGO: Record<JuegoId, string> = { basket: 'Basket', crash: 'Crash', turbo: 'Turbo', memoria: 'Memoria' };
-export const EMOJI_JUEGO: Record<JuegoId, string> = { basket: '🏀', crash: '🫧', turbo: '🏎️', memoria: '🧠' };
+export const NOMBRE_JUEGO: Record<JuegoId, string> = { basket: 'Basket', crash: 'Crash', turbo: 'Turbo', memoria: 'Memoria', detective: 'Detective' };
+export const EMOJI_JUEGO: Record<JuegoId, string> = { basket: '🏀', crash: '🫧', turbo: '🏎️', memoria: '🧠', detective: '🔍' };
 const NOMBRE_MODO = { voz: 'voz alta', elegir: 'elige la palabra' } as const;
 
 export function nombreJuego(juego: JuegoId, modo?: 'voz' | 'elegir'): string {
@@ -84,7 +84,7 @@ export interface Avance {
   puntos: { dia: string; porcentaje: number }[]; // del más antiguo al más nuevo
 }
 
-const ORDEN = ['basket', 'crash', 'turbo:voz', 'turbo:elegir', 'turbo', 'memoria'];
+const ORDEN = ['basket', 'crash', 'turbo:voz', 'turbo:elegir', 'turbo', 'memoria', 'detective'];
 
 /** % de aciertos por día en cada juego (los últimos `dias` días que jugó ese juego). */
 export function avancePorJuego(rondas: RondaHistorial[], dias = 5): Avance[] {

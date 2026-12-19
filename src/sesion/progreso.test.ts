@@ -21,7 +21,7 @@ describe('niveles de la sesión', () => {
     const r = resultadoDeRonda(1, 30, 30); // 1 + 3 = 4 estrellas → nivel 2
     expect(r.nivelAntes).toBe(1);
     expect(r.nivel).toBe(2);
-    expect(r.desbloqueos.map((d) => d.id).sort()).toEqual(['futbol', 'gatos', 'globo']);
+    expect(r.desbloqueos.map((d) => d.id).sort()).toEqual(['futbol', 'gatos', 'globo', 'perro-detective']);
   });
 
   it('auto y delfín están disponibles desde el inicio', () => {
@@ -35,14 +35,14 @@ describe('niveles de la sesión', () => {
 });
 
 describe('medallas', () => {
-  it('Todo terreno al jugar los 4 juegos', () => {
+  it('Todo terreno al jugar los 5 juegos', () => {
     let p = progresoInicial();
-    for (const j of ['basket', 'crash', 'turbo'] as const) p = registrarRonda(p, j, 1);
+    for (const j of ['basket', 'crash', 'turbo', 'memoria'] as const) p = registrarRonda(p, j, 1);
     expect(p.medallas).toEqual([]);
-    p = registrarRonda(p, 'memoria', 1);
+    p = registrarRonda(p, 'detective', 1);
     expect(p.medallas).toEqual(['todo-terreno']);
     p = registrarRonda(p, 'basket', 1);
-    expect(p.medallas).toEqual(['todo-terreno']); // no se repite
+    expect(p.medallas.filter((m) => m === 'todo-terreno')).toHaveLength(1); // no se repite
   });
 
   it('En racha con 3 rondas seguidas de 3 estrellas; se corta con menos', () => {
@@ -142,7 +142,7 @@ describe('ronda especial (docs/14)', () => {
   it('el resultado trae un premio por juego, incluso con 1 estrella', () => {
     const r = resultadoDeRonda(6, 0, 10, 0, true);
     expect(r.especial).toBe(true);
-    expect(r.premios.map((d) => d.id).sort()).toEqual(['auto-oro', 'dulces', 'cartas-unicornio', 'trofeo'].sort());
+    expect(r.premios.map((d) => d.id).sort()).toEqual(['agente', 'auto-oro', 'dulces', 'cartas-unicornio', 'trofeo'].sort());
     expect(resultadoDeRonda(6, 10, 10, 1, true).premios).toEqual([]); // ya la había superado
     expect(resultadoDeRonda(6, 10, 10, 0, false).premios).toEqual([]);
   });

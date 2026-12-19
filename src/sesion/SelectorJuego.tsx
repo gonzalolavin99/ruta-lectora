@@ -8,13 +8,14 @@ interface Props {
   alVolver: () => void;
 }
 
-export type Juego = 'basket' | 'crash' | 'turbo' | 'memoria';
+export type Juego = 'basket' | 'crash' | 'turbo' | 'memoria' | 'detective';
 
 const JUEGOS: { id: Juego; nombre: string; icono: string; como: string }[] = [
   { id: 'basket', nombre: 'Basket', icono: '🏀', como: 'Mueve el aro' },
   { id: 'crash', nombre: 'Crash', icono: '🫧', como: 'Revienta burbujas' },
   { id: 'turbo', nombre: 'Turbo', icono: '🏎️', como: 'Carrera de lectura' },
   { id: 'memoria', nombre: 'Memoria', icono: '🧠', como: 'Recuerda el orden' },
+  { id: 'detective', nombre: 'Detective', icono: '🔍', como: 'Lee y encuentra' },
 ];
 
 // Después de leer las palabras, el niño elige su premio.

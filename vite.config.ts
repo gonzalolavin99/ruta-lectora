@@ -33,6 +33,19 @@ export default defineConfig({
         // Phaser pesa ~1,5 MB: hay que permitir archivos grandes para que funcione sin conexión.
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json,mp3,m4a}'],
+        // Pictogramas de ARASAAC del juego Detective (docs/15): se bajan la primera vez y quedan
+        // guardados en el iPad para funcionar sin conexión.
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/static\.arasaac\.org\/pictograms\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'pictogramas-arasaac',
+              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],

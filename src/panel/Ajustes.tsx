@@ -200,7 +200,7 @@ function DiaHistorial({ fecha, rondas, bien, total }: { fecha: number; rondas: R
           {rondas.map((r) => (
             <li key={r.id ?? r.fecha}>
               {hora(r.fecha)} <span aria-hidden>{EMOJI_JUEGO[r.juego]}</span> {nombreJuego(r.juego, r.modo)} · {nombreDeNivel(r.lista)} · {r.bien}/{r.total} ·{' '}
-              {r.juego === 'memoria' ? `${r.velocidad} palabras` : `vel. ${r.velocidad}`}
+              {r.juego === 'memoria' ? `${r.velocidad} palabras` : r.juego === 'detective' ? `${r.velocidad} dibujos` : `vel. ${r.velocidad}`}
               {r.segundos ? ` · ${r.segundos} s` : ''}
               {r.consigna ? <small className="historial-consigna"> «{r.consigna}»</small> : null}
               {r.errores.length ? ` · ✗ ${r.errores.join(', ')}` : ''}

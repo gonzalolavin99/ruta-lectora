@@ -5,9 +5,9 @@
 
 export const ESTRELLAS_POR_NIVEL = 3;
 
-export type JuegoId = 'basket' | 'crash' | 'turbo' | 'memoria';
+export type JuegoId = 'basket' | 'crash' | 'turbo' | 'memoria' | 'detective';
 
-export const JUEGOS_IDS: JuegoId[] = ['basket', 'crash', 'turbo', 'memoria'];
+export const JUEGOS_IDS: JuegoId[] = ['basket', 'crash', 'turbo', 'memoria', 'detective'];
 
 export interface Disfraz {
   id: string;
@@ -68,6 +68,16 @@ export const DISFRACES: Record<JuegoId, Disfraz[]> = {
     { id: 'trofeos', nombre: 'Trofeos', emoji: '🏆', nivel: 1, premio: 2 },
     { id: 'cartas-diamante', nombre: 'Diamantes', emoji: '💎', nivel: 1, premio: 3 },
   ],
+  // Detective (docs/15): el compañero que aparece junto a la oración.
+  detective: [
+    { id: 'lupa', nombre: 'Lupa', emoji: '🔍', nivel: 1 },
+    { id: 'perro-detective', nombre: 'Perro', emoji: '🐕', nivel: 2 },
+    { id: 'buho', nombre: 'Búho', emoji: '🦉', nivel: 4 },
+    { id: 'zorro', nombre: 'Zorro', emoji: '🦊', nivel: 6 },
+    { id: 'agente', nombre: 'Agente', emoji: '🕵️', nivel: 1, premio: 1 },
+    { id: 'linterna', nombre: 'Linterna', emoji: '🔦', nivel: 1, premio: 2 },
+    { id: 'tesoro', nombre: 'Tesoro', emoji: '💰', nivel: 1, premio: 3 },
+  ],
 };
 
 // ---------- medallas de la sesión ----------
@@ -80,7 +90,7 @@ export interface Medalla {
 }
 
 export const MEDALLAS: Medalla[] = [
-  { id: 'todo-terreno', nombre: 'Todo terreno', emoji: '🏅', descripcion: 'Jugó los 4 juegos' },
+  { id: 'todo-terreno', nombre: 'Todo terreno', emoji: '🏅', descripcion: 'Jugó los 5 juegos' },
   { id: 'racha', nombre: 'En racha', emoji: '🔥', descripcion: '3 rondas seguidas con 3 estrellas' },
   { id: 'lector', nombre: 'Gran lector', emoji: '📚', descripcion: 'Leyó 3 listas de palabras' },
   // Medallas nuevas (dic 2026, pedido de Fran "más medallas"). Condiciones [CONFIRMAR] en docs/09.
@@ -106,14 +116,14 @@ export interface ProgresoSesion {
   especiales: number; // rondas especiales superadas (docs/14)
 }
 
-const DISFRACES_INICIALES: Record<JuegoId, string> = { basket: 'basquet', crash: 'burbuja', turbo: 'auto', memoria: 'estrellas' };
+const DISFRACES_INICIALES: Record<JuegoId, string> = { basket: 'basquet', crash: 'burbuja', turbo: 'auto', memoria: 'estrellas', detective: 'lupa' };
 
 export function progresoInicial(): ProgresoSesion {
   return {
     estrellas: 0,
     disfraces: { ...DISFRACES_INICIALES },
     juegosJugados: [],
-    rondasPorJuego: { basket: 0, crash: 0, turbo: 0, memoria: 0 },
+    rondasPorJuego: { basket: 0, crash: 0, turbo: 0, memoria: 0, detective: 0 },
     cambioDisfraz: false,
     racha: 0,
     listasLeidas: 0,

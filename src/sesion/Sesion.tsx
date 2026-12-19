@@ -7,6 +7,7 @@ import { Basket } from '../games/basket/Basket';
 import type { PropsJuego } from '../games/comun/JuegoArcade';
 import { elegirPalabras, elegirRegla, type Regla } from '../games/comun/reglas';
 import { Crash } from '../games/crash/Crash';
+import { Detective } from '../games/detective/Detective';
 import { Memoria } from '../games/memoria/Memoria';
 import { Turbo } from '../games/turbo/Turbo';
 import type { Tema } from '../ui/tema';
@@ -101,7 +102,7 @@ export function Sesion({ curso, nivel, tema, preferencias, nino, progreso, alCam
   }
 
   const { juego } = fase;
-  const velocidadPorDefecto = juego === 'memoria' ? 2 : 1;
+  const velocidadPorDefecto = juego === 'memoria' ? 2 : juego === 'detective' ? 3 : 1;
   const delCurso = {
     velocidad: preferencias.velocidades[claveVelocidad(juego, curso)] ?? velocidadPorDefecto,
     fija: preferencias.velocidadesFijas[claveVelocidad(juego, curso)] ?? false,
@@ -138,6 +139,7 @@ export function Sesion({ curso, nivel, tema, preferencias, nino, progreso, alCam
   if (juego === 'basket') pantallaJuego = <Basket key={clave} {...props} />;
   else if (juego === 'crash') pantallaJuego = <Crash key={clave} {...props} />;
   else if (juego === 'memoria') pantallaJuego = <Memoria key={clave} {...props} />;
+  else if (juego === 'detective') pantallaJuego = <Detective key={clave} {...props} curso={curso} />;
   else pantallaJuego = <Turbo key={clave} {...props} banco={estimulos} />;
   return (
     <>

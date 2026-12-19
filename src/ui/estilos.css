@@ -219,7 +219,7 @@ button:disabled { opacity: .4; cursor: default; }
 
 .juegos { display: flex; gap: 24px; align-items: center; justify-content: center; flex-wrap: wrap; }
 .tarjeta-juego {
-  width: 224px; height: 250px;
+  width: 196px; height: 236px;
   border: var(--borde); border-radius: calc(var(--radio) + 12px);
   background: var(--primary); color: var(--ink);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
@@ -763,3 +763,31 @@ button:disabled { opacity: .4; cursor: default; }
   font-family: var(--fuente-titulo); font-size: 20px; box-shadow: var(--sombra-chica);
 }
 .premio-especial span { font-size: 30px; }
+
+/* ---------- Detective (docs/15) ---------- */
+
+.detective-escena {
+  flex: 1; min-height: 0; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+  padding: 16px 24px 12px;
+}
+.detective-oracion {
+  display: flex; align-items: center; gap: 18px; max-width: 1040px; padding: 18px 32px;
+  border: var(--borde); border-radius: 28px; background: var(--surface); box-shadow: var(--sombra);
+  font-size: 46px; font-weight: 700; line-height: 1.25; letter-spacing: .04em; text-align: center;
+}
+.detective-mascota { font-size: 52px; flex: none; }
+.detective-dibujos { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
+.detective-dibujo {
+  width: 230px; height: 230px; padding: 14px; display: grid; place-items: center;
+  border: var(--borde); border-radius: 28px; background: #FFFFFF; box-shadow: var(--sombra);
+  transition: transform .08s;
+}
+.dibujos-4 .detective-dibujo { width: 210px; height: 210px; }
+.detective-dibujo img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+.detective-dibujo:active:not(:disabled) { transform: translate(5px, 6px); box-shadow: none; }
+.detective-dibujo.correcta { background: var(--ok-bg); outline: 6px solid #3BB273; animation: aparecer .25s ease-out; }
+.detective-dibujo.error { animation: temblar .4s; background: #F3E1E6; }
+.detective-dibujo:disabled { cursor: default; }
+.detective-sin-dibujo { font-size: 36px; font-weight: 700; }
+.detective-credito { font-size: 12px; opacity: .6; text-align: center; }

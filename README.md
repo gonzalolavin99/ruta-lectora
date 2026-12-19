@@ -42,6 +42,7 @@ versiones nuevas sola al abrirla, al volver a ella y cada hora.
 | `docs/12-modo-escucha.md` | Turbo "voz alta": la app escucha y propone ✓ o ✗; la fono decide (pedido de Fran, dic 2026) |
 | `docs/13-historial-de-aciertos.md` | Historial de aciertos por niño: cada ronda con perfil queda guardada y se ve en Ajustes (dic 2026) |
 | `docs/14-ronda-especial-y-disfraces.md` | Ronda especial cada 3 niveles con disfraz de premio, y más disfraces por nivel (dic 2026) |
+| `docs/15-juego-detective.md` | Juego Detective: leer una oración y elegir el dibujo (pictogramas ARASAAC) (dic 2026) |
 | `docs/estilos-por-tramo.html` | Colores y letra de cada tramo |
 
 ## Fases
