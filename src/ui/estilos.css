@@ -734,12 +734,14 @@ button:disabled { opacity: .4; cursor: default; }
 .ronda-especial .juego-area,
 .ronda-especial .carrera,
 .ronda-especial .memoria-escena,
+.ronda-especial .detective-escena,
 .ronda-especial .turbo-escena { position: relative; }
-.ronda-especial .juego-area, .ronda-especial .turbo-escena, .ronda-especial .memoria-escena { outline: 8px solid #FFC93C; outline-offset: -8px; }
+.ronda-especial .juego-area, .ronda-especial .turbo-escena, .ronda-especial .memoria-escena, .ronda-especial .detective-escena { outline: 8px solid #FFC93C; outline-offset: -8px; }
 .ronda-especial .juego-barra { background: linear-gradient(90deg, #FFE9A8, #FFF6D6, #FFE9A8); }
 /* Destellos encima del juego, sin tapar los toques. */
 .ronda-especial .juego-area::after,
 .ronda-especial .memoria-escena::after,
+.ronda-especial .detective-escena::after,
 .ronda-especial .turbo-escena::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
   background-image:
@@ -756,7 +758,8 @@ button:disabled { opacity: .4; cursor: default; }
 /* Cinta arriba del área de juego, para que se note que la ronda es especial. */
 .ronda-especial .juego-area::before,
 .ronda-especial .turbo-escena::before,
-.ronda-especial .memoria-escena::before {
+.ronda-especial .memoria-escena::before,
+.ronda-especial .detective-escena::before {
   content: "✨ Ronda especial ✨"; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
   z-index: 2; pointer-events: none; white-space: nowrap;
   padding: 4px 18px; border: var(--borde); border-radius: 999px; background: #FFC93C; color: var(--ink);
@@ -791,3 +794,19 @@ button:disabled { opacity: .4; cursor: default; }
 .detective-dibujo:disabled { cursor: default; }
 .detective-sin-dibujo { font-size: 36px; font-weight: 700; }
 .detective-credito { font-size: 12px; opacity: .6; text-align: center; }
+
+/* ---------- mundos por curso (docs/16): solo visual ---------- */
+
+.adornos-mundo { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.adornos-mundo span { position: absolute; font-size: 84px; opacity: .3; transform: translate(-50%, -50%); }
+.memoria-escena > :not(.adornos-mundo):not(.capa),
+.detective-escena > :not(.adornos-mundo):not(.capa) { position: relative; z-index: 1; }
+.pantalla-juegos > :not(.adornos-mundo) { position: relative; z-index: 1; }
+.pantalla-juegos { position: relative; }
+.boton-mundo {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 18px;
+  border: var(--borde); border-radius: 999px; background: var(--surface); color: var(--ink);
+  font-weight: 700; font-size: 18px; box-shadow: var(--sombra-chica);
+}
+.boton-mundo span { font-size: 26px; }
+.boton-mundo small { font-weight: 600; opacity: .65; }

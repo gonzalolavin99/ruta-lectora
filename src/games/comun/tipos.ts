@@ -27,6 +27,7 @@ export interface ConfigEscena {
   sonido: boolean;
   cola: ItemCola[];
   vidas: number;
+  adornos: string[]; // del mundo elegido (docs/16)
   disfraz: () => Disfraz; // se lee al soltar cada estímulo (se puede cambiar antes de empezar)
   parametros: () => ParametrosVelocidad;
   alDecidir: (d: Decision) => void;

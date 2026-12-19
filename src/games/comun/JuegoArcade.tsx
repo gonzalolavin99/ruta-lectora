@@ -10,6 +10,7 @@ import type { Estimulo } from '../../engine/contenido';
 import type { Fuente } from '../../data/db';
 import type { FinRonda } from '../../data/historial';
 import { DISFRACES, nivelDe, resultadoDeRonda, type JuegoId, type ResultadoRonda } from '../../sesion/progreso';
+import type { Mundo } from '../../ui/mundos';
 import { FAMILIA_FUENTE, type Tema } from '../../ui/tema';
 import { armarCola, textoConsigna, type JuegoConConsigna, type Regla } from './reglas';
 import { ALTO, ANCHO, type ConfigEscena, type EscenaArcade, type Marcador } from './tipos';
@@ -30,6 +31,7 @@ const TAMANO_BLOQUE = 10;
 
 export interface PropsJuego {
   tema: Tema;
+  mundo: Mundo; // escenario según el curso (docs/16)
   fuente: Fuente;
   colorearLetras: boolean;
   sonido: boolean;
@@ -122,6 +124,7 @@ export function JuegoArcade(props: Props) {
       sonido,
       cola,
       vidas: VIDAS_POR_RONDA,
+      adornos: props.mundo.adornos,
       disfraz: () => DISFRACES[juego].find((d) => d.id === disfrazRef.current) ?? DISFRACES[juego][0],
       parametros: () => parametros(estadoRef.current.nivel, estadoRef.current.refuerzo),
       alDecidir: (d) => {

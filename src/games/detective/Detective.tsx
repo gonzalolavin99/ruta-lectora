@@ -9,6 +9,7 @@ import { activarSonido, sonarPop } from '../../audio/efectos';
 import { registrarRespuesta, type EstadoAdaptativo } from '../../engine/adaptativo';
 import { DISFRACES, nivelDe, resultadoDeRonda, type ResultadoRonda } from '../../sesion/progreso';
 import { FAMILIA_FUENTE } from '../../ui/tema';
+import { AdornosMundo } from '../../ui/AdornosMundo';
 import { PalabraColoreada } from '../../ui/PalabraColoreada';
 import { FinDeRonda, type PropsJuego } from '../comun/JuegoArcade';
 import { AvisoEspecial, ControlVelocidad, SelectorDisfraz } from '../comun/ui';
@@ -170,7 +171,8 @@ export function Detective(props: Props) {
         </div>
       </header>
 
-      <main className="detective-escena">
+      <main className="detective-escena" style={{ background: `linear-gradient(180deg, ${props.mundo.fondo[0]}, ${props.mundo.fondo[1]})` }}>
+        <AdornosMundo mundo={props.mundo} />
         {caso && (fase === 'leer' || fase === 'revision') && (
           <>
             <div className="detective-oracion" style={{ fontFamily: familia }}>

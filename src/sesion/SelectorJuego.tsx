@@ -1,8 +1,12 @@
+import { AdornosMundo } from '../ui/AdornosMundo';
+import type { Mundo } from '../ui/mundos';
 import { ESTRELLAS_POR_NIVEL, MEDALLAS, nivelDe } from './progreso';
 
 interface Props {
   estrellas: number;
   rondaEspecial: boolean; // docs/14
+  mundo: Mundo; // docs/16
+  alCambiarMundo: () => void;
   medallas: string[];
   alElegir: (juego: Juego) => void;
   alVolver: () => void;
@@ -19,13 +23,17 @@ const JUEGOS: { id: Juego; nombre: string; icono: string; como: string }[] = [
 ];
 
 // Después de leer las palabras, el niño elige su premio.
-export function SelectorJuego({ estrellas, rondaEspecial, medallas, alElegir, alVolver }: Props) {
+export function SelectorJuego({ estrellas, rondaEspecial, mundo, alCambiarMundo, medallas, alElegir, alVolver }: Props) {
   const nivel = nivelDe(estrellas);
   const enEsteNivel = estrellas % ESTRELLAS_POR_NIVEL;
   return (
-    <div className="pantalla">
+    <div className="pantalla pantalla-juegos">
+      <AdornosMundo mundo={mundo} />
       <header className="cabecera">
         <button className="boton boton-secundario" onClick={alVolver}>← Volver</button>
+        <button className="boton-mundo" onClick={alCambiarMundo} title="Cambiar el escenario de los juegos">
+          <span aria-hidden>{mundo.emoji}</span> {mundo.nombre} <small>· cambiar</small>
+        </button>
         <div className="nivel-sesion" aria-label={`Nivel ${nivel}, ${estrellas} estrellas`}>
           <strong>Nivel {nivel}</strong>
           <span className="nivel-barra" aria-hidden>

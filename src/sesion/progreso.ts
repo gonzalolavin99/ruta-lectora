@@ -114,6 +114,7 @@ export interface ProgresoSesion {
   listasLeidas: number;
   medallas: string[]; // ids, en el orden en que se ganaron
   especiales: number; // rondas especiales superadas (docs/14)
+  mundo: string; // mundo elegido (docs/16); vacío = el primero del curso
 }
 
 const DISFRACES_INICIALES: Record<JuegoId, string> = { basket: 'basquet', crash: 'burbuja', turbo: 'auto', memoria: 'estrellas', detective: 'lupa' };
@@ -129,6 +130,7 @@ export function progresoInicial(): ProgresoSesion {
     listasLeidas: 0,
     medallas: [],
     especiales: 0,
+    mundo: '',
   };
 }
 
@@ -181,6 +183,11 @@ export function elegirDisfraz(p: ProgresoSesion, juego: JuegoId, id: string): Pr
     disfraces: { ...p.disfraces, [juego]: id },
     cambioDisfraz: p.cambioDisfraz || id !== DISFRACES_INICIALES[juego],
   });
+}
+
+/** Al cambiar de mundo (solo visual, docs/16). */
+export function elegirMundo(p: ProgresoSesion, id: string): ProgresoSesion {
+  return { ...p, mundo: id };
 }
 
 /** Al terminar de leer una lista de palabras (la presentación). */

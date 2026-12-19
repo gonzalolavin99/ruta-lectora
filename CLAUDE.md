@@ -24,7 +24,7 @@ español simple, sin jerga. Uso clínico personal, no comercial.
 
 Flujo: **¿Quién juega?** (perfil opcional) o **¿Qué curso?** (1°–6°) → **¿Qué vamos a leer?** (o **🧭 Ubicar nivel**: evaluación de ubicación, 10 palabras por nivel, 8 bien para pasar, sin colores p/b/d, docs/08) (sílabas / palabras / pseudopalabras por
 estructura, 11 bancos) → **Lee la palabra** (12 palabras, una por una) → **¿A qué jugamos?** → juego.
-Los 4 juegos usan las mismas 12 palabras.
+Basket, Crash, Turbo y Memoria usan las mismas 12 palabras; Detective usa su propio banco de oraciones con dibujos.
 
 | Juego | Mecánica | Dificultad |
 |---|---|---|
@@ -32,6 +32,7 @@ Los 4 juegos usan las mismas 12 palabras.
 | Crash (Phaser) | Suben burbujas; **tocar** para reventar solo las correctas. Mismas vidas | Velocidad 1–10 |
 | Turbo (React) | Carrera vs. rival: palabra se muestra y se tapa; ambos avanzan con cada palabra (✓ niño +1 y rival +½, ✗ rival +1 y niño +¼, `avance.ts`); paisaje en movimiento; meta a 10 pasos → celebración en la pista → podio con copa. Modo "voz alta" (la fono marca ✓/✗, o flechas → ←) o "elige la palabra" (3 opciones parecidas). Personajes: auto, delfín (mar), cohete (espacio). **👂 La app escucha** (opcional, solo palabras reales): reconocimiento de voz del navegador propone ✓/✗ y la fono decide (`oido.ts`, `microfono.ts`, docs/12) | Tiempo de exposición (velocidad 1–10) |
 | Memoria (React) | 2–5 palabras numeradas se tapan; tocar en el mismo orden entre distractoras. 6 intentos | Cantidad de palabras 2–5 |
+| Detective (React) | Lee una oración y toca el dibujo que calza entre palabras parecidas (sapo/sopa/ropa). 8 oraciones. Banco `content/juegos/detective.json` por curso; pictogramas ARASAAC (CC BY-NC-SA, atribución en pantalla) desde static.arasaac.org con caché PWA (docs/15) | Cantidad de dibujos 2–4 |
 
 Comunes:
 - Control **− Velocidad +** siempre usable (las tarjetas no tapan la barra). Tocar −/+ deja la
@@ -39,14 +40,17 @@ Comunes:
   y luego baja). Se guarda por juego y curso.
 - **p roja, b azul, d verde** en todo lo que se lee (apagable en Ajustes).
 - **Niveles de la sesión**: 1–3 ⭐ por ronda, nivel cada 3 ⭐, desbloquea disfraces
-  (`src/sesion/progreso.ts`). **Medallas**: Todo terreno (4 juegos), En racha (3 rondas ⭐⭐⭐),
-  Gran lector (3 listas) y 6 más (docs/09). Solo motivación; no cambian la dificultad. Sin perfil se reinician al
+  (`src/sesion/progreso.ts`). **Ronda especial** al llegar al nivel 3, 6 y 9: marco dorado y un disfraz de premio en
+  cada juego (docs/14). **Medallas**: Todo terreno (5 juegos), En racha (3 rondas ⭐⭐⭐),
+  Gran lector (3 listas) y 7 más (docs/09, docs/14). Solo motivación; no cambian la dificultad. Sin perfil se reinician al
   volver al inicio; con perfil siguen.
 - **Perfil por niño opcional** (docs/11): en el inicio, "¿Quién juega?" con apodo/iniciales + animalito + curso.
   Guarda por niño nivel, estrellas, disfraces, medallas, velocidades por juego, última lista y resultado de
   Ubicar nivel con su detalle, visible en Ajustes (tabla `ninos`, `src/data/ninos.ts`). **Historial de aciertos**
   (docs/13): cada ronda con perfil se guarda (tabla `historial`, `src/data/historial.ts`) y se ve en Ajustes → 📈. Se administran en Ajustes (cambiar curso, borrar). Sin perfil,
   todo funciona como antes. Todo en IndexedDB del aparato; sin servidor de datos.
+- **Mundos por curso** (docs/16): 2 por tramo (Bosque/Chiloé, Atacama/Patagonia, Skate/Orbital), botón en
+  "¿A qué jugamos?". Cambian colores y adornos de Basket, Crash, Memoria y Detective (`src/ui/mundos.ts`). Solo visual.
 - Sonidos (swish, pop) generados con Web Audio: sin archivos ni copyright.
 - Ajustes: letra Andika/OpenDyslexic, colores p/b/d, sonido, versión y botón **"Actualizar la app"**.
 
@@ -60,7 +64,7 @@ src/games/comun/   Reglas/consignas, velocidades, JuegoArcade (pantalla de Baske
 src/games/basket|crash/  Escenas Phaser       src/games/turbo|memoria/  React
 src/sesion/        Selectores, presentación, Sesion, progreso (niveles, disfraces, medallas)
 src/panel/Ajustes.tsx    src/data/ (db.ts IndexedDB, actualizacion.ts PWA)    src/ui/ (tema, estilos.css, letras)
-docs/              Un documento por entrega (01 diseño … 13 historial de aciertos)
+docs/              Un documento por entrega (01 diseño … 16 mundos por curso)
 ```
 
 Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `iniciar.cmd`):
@@ -94,7 +98,7 @@ Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `in
 - Nota de Fran (13 dic 2026), en lista: más palabras y acordes al curso (✅ docs/10), más medallas (✅ docs/09), perfiles por niño (✅ docs/11),
   y que la app escuche al niño y detecte si leyó bien (✅ docs/12, versión simple en Turbo "voz alta": propone ✓/✗,
   solo palabras reales; probar con niños reales).
-- Ideas no elegidas aún (docs/04): más disfraces, ronda especial cada 3 niveles, escenarios por curso
-  ("mundos"), juego "Detective" (oración → dibujo, requiere pictogramas ARASAAC).
+- Ronda especial y disfraces (docs/14), Detective (docs/15) y mundos por curso (docs/16) hechos el 19 dic 2026:
+  sus dudas [CONFIRMAR] esperan a Fran (oraciones y dibujos de Detective, cada cuántos niveles, qué mundos).
 - Historial de aciertos por niño hecho (docs/13, Ajustes → 📈 Historial). Falta que Fran diga si le sirve y si quiere
   informe PDF (siguiente paso posible: botón Imprimir/PDF con el imprimir de Safari).

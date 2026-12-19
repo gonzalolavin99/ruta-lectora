@@ -10,9 +10,10 @@ import { Crash } from '../games/crash/Crash';
 import { Detective } from '../games/detective/Detective';
 import { Memoria } from '../games/memoria/Memoria';
 import { Turbo } from '../games/turbo/Turbo';
+import { mundoDe, siguienteMundo, temaConMundo } from '../ui/mundos';
 import type { Tema } from '../ui/tema';
 import { Presentacion } from './Presentacion';
-import { elegirDisfraz, hayRondaEspecial, MEDALLAS, registrarLectura, registrarRonda, type Medalla, type ProgresoSesion } from './progreso';
+import { elegirDisfraz, elegirMundo, hayRondaEspecial, MEDALLAS, registrarLectura, registrarRonda, type Medalla, type ProgresoSesion } from './progreso';
 import { SelectorJuego, type Juego } from './SelectorJuego';
 
 interface Props {
@@ -48,6 +49,7 @@ export function Sesion({ curso, nivel, tema, preferencias, nino, progreso, alCam
   const [ronda, setRonda] = useState(() => nuevaRonda(estimulos));
   const [fase, setFase] = useState<Fase>({ tipo: 'presentacion' });
   const { estrellas, disfraces } = progreso;
+  const mundo = mundoDe(curso, progreso.mundo);
 
   // Aviso grande cuando se gana una medalla nueva (se va solo).
   const [aviso, setAviso] = useState<Medalla | null>(null);
@@ -93,6 +95,8 @@ export function Sesion({ curso, nivel, tema, preferencias, nino, progreso, alCam
       <SelectorJuego
         estrellas={estrellas}
         rondaEspecial={hayRondaEspecial(progreso)}
+        mundo={mundo}
+        alCambiarMundo={() => alCambiarProgreso((p) => elegirMundo(p, siguienteMundo(curso, mundo.id).id))}
         medallas={progreso.medallas}
         alElegir={(juego) => setFase({ tipo: 'jugar', juego })}
         alVolver={() => setFase({ tipo: 'presentacion' })}
@@ -110,7 +114,8 @@ export function Sesion({ curso, nivel, tema, preferencias, nino, progreso, alCam
   // Un niño nuevo parte con la velocidad del curso; después usa la suya.
   const inicio = nino ? velocidadDeNino(nino, juego, delCurso.velocidad) : delCurso;
   const props: PropsJuego = {
-    tema,
+    tema: temaConMundo(tema, mundo),
+    mundo,
     fuente: preferencias.fuente,
     colorearLetras: preferencias.colorearLetras,
     sonido: preferencias.sonido,

@@ -7,6 +7,7 @@
 
 import Phaser from 'phaser';
 import { sonarSwish } from '../../audio/efectos';
+import { dibujarAdornos } from '../comun/adornos';
 import { crearEtiqueta } from '../comun/etiqueta';
 import type { ItemCola } from '../comun/reglas';
 import { ALTO, ANCHO, type ConfigEscena, type EscenaArcade, type Marcador } from '../comun/tipos';
@@ -58,6 +59,7 @@ export class BasketScene extends Phaser.Scene implements EscenaArcade {
 
   create() {
     this.dibujarCancha();
+    dibujarAdornos(this, this.cfg.adornos, 0.9); // en la pared, arriba del piso
     this.crearAro();
     this.crearTexturaBola();
     this.crearPista();

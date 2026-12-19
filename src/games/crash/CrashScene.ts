@@ -7,6 +7,7 @@
 
 import Phaser from 'phaser';
 import { sonarPop } from '../../audio/efectos';
+import { dibujarAdornos } from '../comun/adornos';
 import { crearEtiqueta } from '../comun/etiqueta';
 import type { ItemCola } from '../comun/reglas';
 import { ALTO, ANCHO, type ConfigEscena, type EscenaArcade, type Marcador } from '../comun/tipos';
@@ -51,6 +52,7 @@ export class CrashScene extends Phaser.Scene implements EscenaArcade {
 
   create() {
     this.dibujarFondo();
+    dibujarAdornos(this, this.cfg.adornos);
     this.crearTexturaBurbuja();
   }
 
