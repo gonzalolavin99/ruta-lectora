@@ -1,7 +1,9 @@
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { forzarActualizacion, VERSION } from '../data/actualizacion';
 import { guardarPreferencias, type Preferencias } from '../data/db';
 import { nivelesDisponibles, tipoDeBanco } from '../engine/contenido';
+import { avancePorJuego, EMOJI_JUEGO, leerHistorial, nombreJuego, palabrasDificiles, porDia, porcentaje, type RondaHistorial } from '../data/historial';
 import { borrarNino, cambiarNino, type Nino } from '../data/ninos';
 import { nivelDe } from '../sesion/progreso';
 import { COLORES_LETRA } from '../ui/letras';
@@ -103,6 +105,7 @@ function FilaNino({ nino }: { nino: Nino }) {
         <button className="boton boton-secundario boton-chico" onClick={() => setConfirmando(true)} aria-label={`Borrar a ${nino.apodo}`}>🗑️</button>
       )}
     </div>
+    <HistorialNino nino={nino} />
     {u && (
       <div className="fila-nino-ubicacion">
         <button className="boton-enlace" onClick={() => setVerUbicacion(!verUbicacion)} aria-expanded={verUbicacion}>
@@ -121,5 +124,90 @@ function FilaNino({ nino }: { nino: Nino }) {
       </div>
     )}
     </>
+  );
+}
+
+// ---------- historial de aciertos (docs/13) ----------
+
+const DIAS_VISIBLES = 7;
+const DIAS_PALABRAS_DIFICILES = 30;
+
+const fechaCorta = (fecha: number) => new Date(fecha).toLocaleDateString('es-CL', { weekday: 'short', day: 'numeric', month: 'short' });
+const hora = (fecha: number) => new Date(fecha).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+const textoPorcentaje = (bien: number, total: number) => {
+  const p = porcentaje(bien, total);
+  return p === null ? '–' : `${p} %`;
+};
+
+function HistorialNino({ nino }: { nino: Nino }) {
+  const [abierto, setAbierto] = useState(false);
+  const [todos, setTodos] = useState(false);
+  const rondas = useLiveQuery(() => leerHistorial(nino.id), [nino.id]);
+  if (!rondas?.length) return null;
+  const dias = porDia(rondas);
+  const avance = avancePorJuego(rondas);
+  const dificiles = palabrasDificiles(rondas, Date.now() - DIAS_PALABRAS_DIFICILES * 86_400_000);
+  const visibles = todos ? dias : dias.slice(0, DIAS_VISIBLES);
+  return (
+    <div className="historial">
+      <button className="boton-enlace" onClick={() => setAbierto(!abierto)} aria-expanded={abierto}>
+        📈 Historial · {rondas.length} {rondas.length === 1 ? 'ronda' : 'rondas'} en {dias.length} {dias.length === 1 ? 'día' : 'días'} {abierto ? '▲' : '▼'}
+      </button>
+      {abierto && (
+        <div className="historial-detalle">
+          <div>
+            <strong>Avance</strong> <small>(% de aciertos por día, el último a la derecha)</small>
+            <ul>
+              {avance.map((a) => (
+                <li key={a.clave}>
+                  <span aria-hidden>{EMOJI_JUEGO[a.juego]}</span> {nombreJuego(a.juego, a.modo)}: {a.puntos.map((p) => `${p.porcentaje} %`).join(' → ')}
+                </li>
+              ))}
+            </ul>
+          </div>
+          {dificiles.length > 0 && (
+            <div>
+              <strong>Le cuestan</strong> <small>(últimos {DIAS_PALABRAS_DIFICILES} días, en cuántas rondas se equivocó)</small>
+              <p className="historial-palabras">{dificiles.map((p) => (p.veces > 1 ? `${p.texto} ×${p.veces}` : p.texto)).join(' · ')}</p>
+            </div>
+          )}
+          <div>
+            <strong>Por día</strong>
+            <ul>
+              {visibles.map((d) => (
+                <DiaHistorial key={d.clave} fecha={d.fecha} rondas={d.rondas} bien={d.bien} total={d.total} />
+              ))}
+            </ul>
+            {!todos && dias.length > DIAS_VISIBLES && (
+              <button className="boton-enlace" onClick={() => setTodos(true)}>Ver {dias.length - DIAS_VISIBLES} días anteriores</button>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DiaHistorial({ fecha, rondas, bien, total }: { fecha: number; rondas: RondaHistorial[]; bien: number; total: number }) {
+  const [abierto, setAbierto] = useState(false);
+  return (
+    <li>
+      <button className="boton-enlace" onClick={() => setAbierto(!abierto)} aria-expanded={abierto}>
+        {fechaCorta(fecha)} · {rondas.length} {rondas.length === 1 ? 'ronda' : 'rondas'} · {textoPorcentaje(bien, total)} {abierto ? '▲' : '▼'}
+      </button>
+      {abierto && (
+        <ul>
+          {rondas.map((r) => (
+            <li key={r.id ?? r.fecha}>
+              {hora(r.fecha)} <span aria-hidden>{EMOJI_JUEGO[r.juego]}</span> {nombreJuego(r.juego, r.modo)} · {nombreDeNivel(r.lista)} · {r.bien}/{r.total} ·{' '}
+              {r.juego === 'memoria' ? `${r.velocidad} palabras` : `vel. ${r.velocidad}`}
+              {r.segundos ? ` · ${r.segundos} s` : ''}
+              {r.consigna ? <small className="historial-consigna"> «{r.consigna}»</small> : null}
+              {r.errores.length ? ` · ✗ ${r.errores.join(', ')}` : ''}
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
   );
 }

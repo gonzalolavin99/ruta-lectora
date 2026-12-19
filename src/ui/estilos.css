@@ -693,3 +693,14 @@ button:disabled { opacity: .4; cursor: default; }
 .fila-nino-ubicacion { margin: -4px 0 6px 34px; font-size: 15px; }
 .fila-nino-ubicacion ul { margin: 4px 0 0; padding-left: 18px; }
 .boton-enlace { background: none; border: none; padding: 2px 0; font: inherit; color: inherit; cursor: pointer; text-align: left; opacity: .85; }
+
+/* ---------- historial de aciertos (docs/13) ---------- */
+
+.historial { margin: -4px 0 6px 34px; font-size: 15px; }
+.historial-detalle { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 14px; background: var(--bg); }
+.historial-detalle ul { margin: 4px 0 0; padding-left: 18px; }
+.historial-detalle li { margin: 2px 0; }
+.historial-detalle .boton-enlace { font-weight: 700; }
+.ajustes .historial small { margin-top: 0; font-size: 14px; }
+.historial-palabras { margin: 2px 0 0; font-weight: 700; }
+.historial-consigna { opacity: .7; }

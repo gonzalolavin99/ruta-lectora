@@ -40,6 +40,7 @@ export function Memoria(props: Props) {
   const [error, setError] = useState<string | null>(null);
   const [aciertos, setAciertos] = useState(0);
   const aciertosRef = useRef(0);
+  const erroresRef = useRef<string[]>([]); // palabra que tocaba cuando se equivocó (historial, docs/13)
   const [resultado, setResultado] = useState<ResultadoRonda | null>(null);
 
   const familia = FAMILIA_FUENTE[fuente];
@@ -68,6 +69,7 @@ export function Memoria(props: Props) {
     setNumero(0);
     setAciertos(0);
     aciertosRef.current = 0;
+    erroresRef.current = [];
     setResultado(null);
     nuevoIntento();
   };
@@ -101,6 +103,13 @@ export function Memoria(props: Props) {
             const r = resultadoDeRonda(props.estrellasSesion, aciertosRef.current, INTENTOS_POR_RONDA);
             setResultado(r);
             props.alSumarEstrellas(r.estrellas);
+            props.alTerminarRonda({
+              bien: aciertosRef.current,
+              total: INTENTOS_POR_RONDA,
+              errores: erroresRef.current,
+              velocidad: estadoRef.current.nivel,
+              estrellas: r.estrellas,
+            });
             setFase('fin');
           } else {
             setNumero((n) => n + 1);
@@ -125,6 +134,7 @@ export function Memoria(props: Props) {
       }
     } else {
       setError(carta.texto);
+      erroresRef.current.push(esperada.texto);
       terminarIntento(false);
     }
   };

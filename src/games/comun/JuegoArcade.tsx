@@ -8,9 +8,10 @@ import { activarSonido } from '../../audio/efectos';
 import { registrarRespuesta, type EstadoAdaptativo } from '../../engine/adaptativo';
 import type { Estimulo } from '../../engine/contenido';
 import type { Fuente } from '../../data/db';
+import type { FinRonda } from '../../data/historial';
 import { DISFRACES, nivelDe, resultadoDeRonda, type JuegoId, type ResultadoRonda } from '../../sesion/progreso';
 import { FAMILIA_FUENTE, type Tema } from '../../ui/tema';
-import { armarCola, type JuegoConConsigna, type Regla } from './reglas';
+import { armarCola, textoConsigna, type JuegoConConsigna, type Regla } from './reglas';
 import { ALTO, ANCHO, type ConfigEscena, type EscenaArcade, type Marcador } from './tipos';
 import { Consigna, ControlVelocidad, IconoVida, SelectorDisfraz } from './ui';
 import {
@@ -39,6 +40,7 @@ export interface PropsJuego {
   alCambiarVelocidad: (velocidad: number, fija: boolean) => void;
   estrellasSesion: number;
   alSumarEstrellas: (n: number) => void;
+  alTerminarRonda: (r: FinRonda) => void; // para el historial del niño (docs/13)
   disfraz: string;
   alElegirDisfraz: (id: string) => void;
   alOtroJuego: () => void;
@@ -64,7 +66,7 @@ export function JuegoArcade(props: Props) {
     refuerzo: false,
     bloque: [],
   });
-  const conteoRef = useRef({ correctas: 0, total: 0 });
+  const conteoRef = useRef({ correctas: 0, total: 0, errores: [] as string[] });
   const estrellasSesionRef = useRef(props.estrellasSesion);
   estrellasSesionRef.current = props.estrellasSesion;
   const disfrazRef = useRef(props.disfraz);
@@ -97,7 +99,7 @@ export function JuegoArcade(props: Props) {
 
     const proporcion = estadoRef.current.refuerzo ? PROPORCION_OBJETIVOS_REFUERZO : PROPORCION_OBJETIVOS;
     const cola = armarCola(palabras, regla, PELOTAS_POR_RONDA, proporcion);
-    conteoRef.current = { correctas: 0, total: 0 };
+    conteoRef.current = { correctas: 0, total: 0, errores: [] };
     setMarcador({ vidas: VIDAS_POR_RONDA, puntos: 0, estrellas: 0 });
     setResultado(null);
     setFase('cargando');
@@ -114,6 +116,7 @@ export function JuegoArcade(props: Props) {
       alDecidir: (d) => {
         conteoRef.current.total++;
         if (d.correcta) conteoRef.current.correctas++;
+        else conteoRef.current.errores.push(d.item.estimulo.texto);
         const anterior = estadoRef.current.nivel;
         const { estado } = registrarRespuesta(estadoRef.current, d.correcta, {
           tamanoBloque: TAMANO_BLOQUE,
@@ -129,6 +132,14 @@ export function JuegoArcade(props: Props) {
         const r = resultadoDeRonda(estrellasSesionRef.current, conteoRef.current.correctas, conteoRef.current.total);
         setResultado(r);
         props.alSumarEstrellas(r.estrellas);
+        props.alTerminarRonda({
+          bien: conteoRef.current.correctas,
+          total: conteoRef.current.total,
+          errores: conteoRef.current.errores,
+          velocidad: estadoRef.current.nivel,
+          estrellas: r.estrellas,
+          consigna: textoConsigna(regla, juego),
+        });
         setFase('fin');
       },
     });

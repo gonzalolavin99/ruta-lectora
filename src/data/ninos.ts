@@ -65,7 +65,12 @@ export async function cambiarNino(id: string, cambios: Partial<Omit<Nino, 'id'>>
   await db.ninos.update(id, cambios);
 }
 
-export const borrarNino = (id: string) => db.ninos.delete(id);
+/** Borra el niño y todo su historial. */
+export const borrarNino = (id: string) =>
+  db.transaction('rw', db.ninos, db.historial, async () => {
+    await db.historial.where('ninoId').equals(id).delete();
+    await db.ninos.delete(id);
+  });
 
 export async function guardarProgresoNino(id: string, progreso: ProgresoSesion): Promise<void> {
   await db.ninos.update(id, { progreso, ultimaVez: Date.now() });

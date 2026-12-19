@@ -3,7 +3,7 @@
 // cada curso y, desde dic 2026, perfiles opcionales de niños (docs/11).
 
 import Dexie, { type EntityTable } from 'dexie';
-import type { ProgresoSesion } from '../sesion/progreso';
+import type { JuegoId, ProgresoSesion } from '../sesion/progreso';
 
 export type Fuente = 'andika' | 'opendyslexic';
 
@@ -43,9 +43,28 @@ export interface Nino {
   ultimaVez: number;
 }
 
+/** Una ronda jugada por un niño con perfil (historial de aciertos, docs/13). */
+export interface RondaHistorial {
+  id?: number;
+  ninoId: string;
+  fecha: number;
+  juego: JuegoId;
+  modo?: 'voz' | 'elegir'; // solo Turbo
+  lista: number; // nivel del banco de palabras
+  curso: number;
+  consigna?: string; // Basket y Crash
+  bien: number;
+  total: number;
+  errores: string[]; // palabras en que se equivocó (sin repetir)
+  velocidad: number; // al terminar (en Memoria, cantidad de palabras)
+  estrellas: number;
+  segundos?: number; // Turbo
+}
+
 export const db = new Dexie('ruta-lectora') as Dexie & {
   ajustes: EntityTable<Ajuste, 'clave'>;
   ninos: EntityTable<Nino, 'id'>;
+  historial: EntityTable<RondaHistorial, 'id'>;
 };
 
 db.version(1).stores({
@@ -58,6 +77,8 @@ db.version(1).stores({
 db.version(2).stores({ perfiles: null, respuestas: null, rondas: null, ajustes: 'clave' });
 // Versión 3: perfiles opcionales de niños (dic 2026).
 db.version(3).stores({ ajustes: 'clave', ninos: 'id, ultimaVez' });
+// Versión 4: historial de rondas por niño (dic 2026, docs/13).
+db.version(4).stores({ ajustes: 'clave', ninos: 'id, ultimaVez', historial: '++id, ninoId, fecha' });
 
 export const PREFERENCIAS_INICIALES: Preferencias = { fuente: 'andika', sonido: true, colorearLetras: true, velocidades: {}, velocidadesFijas: {} };
 

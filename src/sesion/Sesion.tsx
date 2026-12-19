@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { claveVelocidad, guardarVelocidad, type Preferencias } from '../data/db';
+import { guardarRonda } from '../data/historial';
 import { guardarVelocidadNino, velocidadDeNino, type Nino } from '../data/ninos';
 import { estimulosParaCurso, obtenerBanco, type Banco, type Estimulo } from '../engine/contenido';
 import { Basket } from '../games/basket/Basket';
@@ -118,6 +119,8 @@ export function Sesion({ curso, nivel, tema, preferencias, nino, progreso, alCam
     alCambiarVelocidad: (v, fija) => void (nino ? guardarVelocidadNino(nino.id, juego, v, fija) : guardarVelocidad(juego, curso, v, fija)),
     estrellasSesion: estrellas,
     alSumarEstrellas: (n) => alCambiarProgreso((p) => registrarRonda(p, juego, n)),
+    // Historial de aciertos: solo con perfil (docs/13).
+    alTerminarRonda: (r) => void (nino && guardarRonda({ ninoId: nino.id, juego, lista: nivel, curso, ...r })),
     disfraz: disfraces[juego],
     alElegirDisfraz: (id) => alCambiarProgreso((p) => elegirDisfraz(p, juego, id)),
     alOtroJuego: () => setFase({ tipo: 'elegir' }),

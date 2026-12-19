@@ -53,6 +53,7 @@ export function Turbo(props: Props) {
   const [pasos, setPasos] = useState<Pasos>({ nino: 0, rival: 0 });
   const pasosRef = useRef<Pasos>({ nino: 0, rival: 0 });
   const conteoRef = useRef({ bien: 0, error: 0 });
+  const erroresRef = useRef<string[]>([]); // palabras con error, para el historial (docs/13)
   const [conteo, setConteo] = useState({ bien: 0, error: 0 });
   const [opciones, setOpciones] = useState<Estimulo[]>([]);
   const [elegida, setElegida] = useState<string | null>(null);
@@ -119,6 +120,7 @@ export function Turbo(props: Props) {
     pasosRef.current = { nino: 0, rival: 0 };
     setPasos(pasosRef.current);
     conteoRef.current = { bien: 0, error: 0 };
+    erroresRef.current = [];
     setConteo(conteoRef.current);
     setResultado(null);
     inicioRef.current = performance.now();
@@ -167,15 +169,25 @@ export function Turbo(props: Props) {
       const r = resultadoDeRonda(props.estrellasSesion, bien, bien + error);
       setResultado(r);
       props.alSumarEstrellas(r.estrellas);
+      props.alTerminarRonda({
+        bien,
+        total: bien + error,
+        errores: erroresRef.current,
+        velocidad: estadoRef.current.nivel,
+        estrellas: r.estrellas,
+        modo: modo ?? undefined,
+        segundos: Math.round((performance.now() - inicioRef.current) / 1000),
+      });
       setFase('meta');
     } else {
       setIndice((i) => i + 1);
       setFase('mostrando');
     }
-  }, [props]);
+  }, [props, modo]);
 
   const registrar = useCallback(
-    (correcta: boolean) => {
+    (correcta: boolean, texto: string) => {
+      if (!correcta) erroresRef.current.push(texto);
       pasosRef.current = avanzar(pasosRef.current, correcta);
       setPasos(pasosRef.current);
       const c = conteoRef.current;
@@ -198,11 +210,11 @@ export function Turbo(props: Props) {
   const marcar = useCallback(
     (correcta: boolean) => {
       if (modo !== 'voz' || (fase !== 'mostrando' && fase !== 'tapada')) return;
-      registrar(correcta);
+      registrar(correcta, palabra.texto);
       setSugerencia(null);
       siguiente();
     },
-    [modo, fase, registrar, siguiente],
+    [modo, fase, registrar, siguiente, palabra],
   );
 
   // Modo elegir: el niño toca una opción. Si se equivoca, se marca la correcta un momento.
@@ -210,7 +222,7 @@ export function Turbo(props: Props) {
     if (fase !== 'tapada' || elegida) return;
     const correcta = opcion.texto === palabra.texto;
     setElegida(opcion.texto);
-    registrar(correcta);
+    registrar(correcta, palabra.texto);
     setFase('revision');
     setTimeout(siguiente, correcta ? 500 : 1100);
   };
