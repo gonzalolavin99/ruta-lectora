@@ -227,7 +227,10 @@ export function Detective(props: Props) {
           <FinDeRonda
             resultado={resultado}
             resumen={<div>🔍 <strong>{aciertos}</strong> de {total}</div>}
-            alOtraVez={() => setFase('inicio')}
+            alOtraVez={() => {
+              setNumero(0);
+              setFase('inicio');
+            }}
             alOtroJuego={props.alOtroJuego}
             alPalabrasNuevas={props.alPalabrasNuevas}
             alSalir={props.alSalir}

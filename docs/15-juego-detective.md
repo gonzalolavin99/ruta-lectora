@@ -52,7 +52,8 @@ Cada grupo tiene 2 oraciones (una para cada palabra clave). Todas llevan `"revis
 ## Para confirmar con Fran [CONFIRMAR]
 
 1. ¿Le sirven las **24 oraciones** y los **grupos de palabras parecidas**? ¿Cambiaría alguna?
-2. ¿Los dibujos se entienden? Dos dudosos: **roca** (es una piedra gris) y **pluma** (puede verse como lápiz pasta).
+2. ¿Los dibujos se entienden? Revisé en pantalla 20 de los 48 (se ven bien; **pluma** es una pluma de ave y **luna**
+   tiene fondo negro). Falta mirar el resto; uno dudoso es **roca**, que en ARASAAC es una piedra.
 3. ¿Está bien que la palabra clave **no se resalte** en la oración? (Se puede resaltar para niños más chicos.)
 4. ¿**8 oraciones** por ronda y **3 dibujos** al partir está bien?
 5. Detective usa su propio banco y no la lista elegida. ¿Prefiere que, más adelante, siga la lista elegida
