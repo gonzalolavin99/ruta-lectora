@@ -13,7 +13,7 @@ import { DISFRACES, nivelDe, resultadoDeRonda, type JuegoId, type ResultadoRonda
 import { FAMILIA_FUENTE, type Tema } from '../../ui/tema';
 import { armarCola, textoConsigna, type JuegoConConsigna, type Regla } from './reglas';
 import { ALTO, ANCHO, type ConfigEscena, type EscenaArcade, type Marcador } from './tipos';
-import { Consigna, ControlVelocidad, IconoVida, SelectorDisfraz } from './ui';
+import { AvisoEspecial, Consigna, ControlVelocidad, IconoVida, SelectorDisfraz } from './ui';
 import {
   PELOTAS_POR_RONDA,
   PROPORCION_OBJETIVOS,
@@ -39,7 +39,9 @@ export interface PropsJuego {
   velocidadFijaInicial: boolean;
   alCambiarVelocidad: (velocidad: number, fija: boolean) => void;
   estrellasSesion: number;
-  alSumarEstrellas: (n: number) => void;
+  especialesSesion: number; // rondas especiales ya superadas (docs/14)
+  rondaEspecial: boolean; // la próxima ronda que empiece es especial
+  alSumarEstrellas: (n: number, especial: boolean) => void;
   alTerminarRonda: (r: FinRonda) => void; // para el historial del niño (docs/13)
   disfraz: string;
   alElegirDisfraz: (id: string) => void;
@@ -71,6 +73,13 @@ export function JuegoArcade(props: Props) {
   estrellasSesionRef.current = props.estrellasSesion;
   const disfrazRef = useRef(props.disfraz);
   disfrazRef.current = props.disfraz;
+  const especialesRef = useRef(props.especialesSesion);
+  especialesRef.current = props.especialesSesion;
+  const rondaEspecialRef = useRef(props.rondaEspecial);
+  rondaEspecialRef.current = props.rondaEspecial;
+  // Si la ronda es especial se decide al crearla, no al terminar.
+  const [especial, setEspecial] = useState(props.rondaEspecial);
+  const especialRef = useRef(especial);
 
   const [fase, setFase] = useState<Fase>('cargando');
   const [marcador, setMarcador] = useState<Marcador>({ vidas: VIDAS_POR_RONDA, puntos: 0, estrellas: 0 });
@@ -100,6 +109,8 @@ export function JuegoArcade(props: Props) {
     const proporcion = estadoRef.current.refuerzo ? PROPORCION_OBJETIVOS_REFUERZO : PROPORCION_OBJETIVOS;
     const cola = armarCola(palabras, regla, PELOTAS_POR_RONDA, proporcion);
     conteoRef.current = { correctas: 0, total: 0, errores: [] };
+    especialRef.current = rondaEspecialRef.current;
+    setEspecial(especialRef.current);
     setMarcador({ vidas: VIDAS_POR_RONDA, puntos: 0, estrellas: 0 });
     setResultado(null);
     setFase('cargando');
@@ -129,9 +140,15 @@ export function JuegoArcade(props: Props) {
       alCambiarMarcador: setMarcador,
       alTerminar: (m) => {
         setMarcador(m);
-        const r = resultadoDeRonda(estrellasSesionRef.current, conteoRef.current.correctas, conteoRef.current.total);
+        const r = resultadoDeRonda(
+          estrellasSesionRef.current,
+          conteoRef.current.correctas,
+          conteoRef.current.total,
+          especialesRef.current,
+          especialRef.current,
+        );
         setResultado(r);
-        props.alSumarEstrellas(r.estrellas);
+        props.alSumarEstrellas(r.estrellas, especialRef.current);
         props.alTerminarRonda({
           bien: conteoRef.current.correctas,
           total: conteoRef.current.total,
@@ -216,7 +233,7 @@ export function JuegoArcade(props: Props) {
   };
 
   return (
-    <div className="juego">
+    <div className={especial ? 'juego ronda-especial' : 'juego'}>
       <header className="juego-barra">
         <button className="boton-icono" onClick={pausar} aria-label="Pausa" disabled={fase !== 'jugando'}>
           <span aria-hidden>❚❚</span>
@@ -242,8 +259,9 @@ export function JuegoArcade(props: Props) {
         {fase === 'consigna' && (
           <div className="capa">
             <div className="tarjeta tarjeta-consigna">
+              {especial && <AvisoEspecial />}
               <Consigna regla={regla} juego={juego} colorearLetras={colorearLetras} grande />
-              <SelectorDisfraz disfraces={DISFRACES[juego]} nivel={nivelSesion} elegido={props.disfraz} alElegir={props.alElegirDisfraz} />
+              <SelectorDisfraz disfraces={DISFRACES[juego]} nivel={nivelSesion} especiales={props.especialesSesion} elegido={props.disfraz} alElegir={props.alElegirDisfraz} />
               <p className="pista-arrastrar">{props.pista}</p>
               <button className="boton boton-grande" onClick={vamos}>¡Vamos!</button>
             </div>
@@ -305,10 +323,17 @@ export function FinDeRonda(p: {
           <div className="resumen">{p.resumen}</div>
         </div>
         <div className="fin-columna">
+          {r && r.especial && (
+            <div className="subio-nivel premio-especial">
+              <strong>🎁 ¡Ronda especial superada!</strong>
+              {r.premios.length > 0 && <span>Premio: {r.premios.map((d) => d.emoji).join(' ')}</span>}
+            </div>
+          )}
           {r && r.nivel > r.nivelAntes && (
             <div className="subio-nivel">
               <strong>¡Nivel {r.nivel}!</strong>
               {r.desbloqueos.length > 0 && <span>Nuevo: {r.desbloqueos.map((d) => `${d.emoji} ${d.nombre}`).join(' · ')}</span>}
+              {r.proximaEspecial && <span>✨ La próxima ronda es especial</span>}
             </div>
           )}
           <button className="boton boton-grande" onClick={p.alOtraVez}>Jugar otra vez</button>

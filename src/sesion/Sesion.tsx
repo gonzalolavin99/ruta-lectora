@@ -11,7 +11,7 @@ import { Memoria } from '../games/memoria/Memoria';
 import { Turbo } from '../games/turbo/Turbo';
 import type { Tema } from '../ui/tema';
 import { Presentacion } from './Presentacion';
-import { elegirDisfraz, MEDALLAS, registrarLectura, registrarRonda, type Medalla, type ProgresoSesion } from './progreso';
+import { elegirDisfraz, hayRondaEspecial, MEDALLAS, registrarLectura, registrarRonda, type Medalla, type ProgresoSesion } from './progreso';
 import { SelectorJuego, type Juego } from './SelectorJuego';
 
 interface Props {
@@ -91,6 +91,7 @@ export function Sesion({ curso, nivel, tema, preferencias, nino, progreso, alCam
       {avisoMedalla}
       <SelectorJuego
         estrellas={estrellas}
+        rondaEspecial={hayRondaEspecial(progreso)}
         medallas={progreso.medallas}
         alElegir={(juego) => setFase({ tipo: 'jugar', juego })}
         alVolver={() => setFase({ tipo: 'presentacion' })}
@@ -118,7 +119,9 @@ export function Sesion({ curso, nivel, tema, preferencias, nino, progreso, alCam
     velocidadFijaInicial: nino && nino.velocidades[juego] !== undefined ? inicio.fija : delCurso.fija,
     alCambiarVelocidad: (v, fija) => void (nino ? guardarVelocidadNino(nino.id, juego, v, fija) : guardarVelocidad(juego, curso, v, fija)),
     estrellasSesion: estrellas,
-    alSumarEstrellas: (n) => alCambiarProgreso((p) => registrarRonda(p, juego, n)),
+    especialesSesion: progreso.especiales,
+    rondaEspecial: hayRondaEspecial(progreso),
+    alSumarEstrellas: (n, especial) => alCambiarProgreso((p) => registrarRonda(p, juego, n, especial)),
     // Historial de aciertos: solo con perfil (docs/13).
     alTerminarRonda: (r) => void (nino && guardarRonda({ ninoId: nino.id, juego, lista: nivel, curso, ...r })),
     disfraz: disfraces[juego],

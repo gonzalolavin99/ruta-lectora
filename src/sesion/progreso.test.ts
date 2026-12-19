@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DISFRACES, disfracesDisponibles, elegirDisfraz, MEDALLAS, estrellasDeRonda, nivelDe, progresoInicial, registrarLectura, registrarRonda, resultadoDeRonda } from './progreso';
+import { DISFRACES, disfracesDisponibles, disfrazDesbloqueado, elegirDisfraz, especialesPorNivel, hayRondaEspecial, MEDALLAS, estrellasDeRonda, nivelDe, progresoInicial, registrarLectura, registrarRonda, resultadoDeRonda } from './progreso';
 
 describe('niveles de la sesión', () => {
   it('estrellas por ronda (siempre al menos 1)', () => {
@@ -111,6 +111,58 @@ describe('medallas', () => {
   it('ids de medallas únicos', () => {
     const ids = MEDALLAS.map((m) => m.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.length).toBe(9);
+    expect(ids.length).toBe(10);
+  });
+});
+
+describe('ronda especial (docs/14)', () => {
+  const conEstrellas = (estrellas: number) => ({ ...progresoInicial(), estrellas });
+
+  it('toca al llegar al nivel 3, 6 y 9', () => {
+    expect(especialesPorNivel(0)).toBe(0); // nivel 1
+    expect(especialesPorNivel(6)).toBe(1); // nivel 3
+    expect(especialesPorNivel(15)).toBe(2); // nivel 6
+    expect(hayRondaEspecial(conEstrellas(5))).toBe(false); // nivel 2
+    expect(hayRondaEspecial(conEstrellas(6))).toBe(true);
+  });
+
+  it('al superarla se cuenta una sola vez y da medalla', () => {
+    let p = registrarRonda(conEstrellas(6), 'basket', 1, true);
+    expect(p.especiales).toBe(1);
+    expect(p.medallas).toContain('desafio');
+    expect(hayRondaEspecial(p)).toBe(false);
+    p = registrarRonda(p, 'crash', 3, true); // ya no estaba pendiente
+    expect(p.especiales).toBe(1);
+  });
+
+  it('una ronda normal no cuenta como especial', () => {
+    expect(registrarRonda(conEstrellas(6), 'basket', 2).especiales).toBe(0);
+  });
+
+  it('el resultado trae un premio por juego, incluso con 1 estrella', () => {
+    const r = resultadoDeRonda(6, 0, 10, 0, true);
+    expect(r.especial).toBe(true);
+    expect(r.premios.map((d) => d.id).sort()).toEqual(['auto-oro', 'dulces', 'cartas-unicornio', 'trofeo'].sort());
+    expect(resultadoDeRonda(6, 10, 10, 1, true).premios).toEqual([]); // ya la había superado
+    expect(resultadoDeRonda(6, 10, 10, 0, false).premios).toEqual([]);
+  });
+
+  it('avisa cuando la ronda que viene es especial', () => {
+    expect(resultadoDeRonda(5, 10, 10).proximaEspecial).toBe(true); // 5 + 3 → nivel 3
+    expect(resultadoDeRonda(2, 10, 10).proximaEspecial).toBe(false);
+  });
+
+  it('los disfraces de premio no se desbloquean por nivel', () => {
+    const trofeo = DISFRACES.basket.find((d) => d.id === 'trofeo')!;
+    expect(disfrazDesbloqueado(trofeo, 99, 0)).toBe(false);
+    expect(disfrazDesbloqueado(trofeo, 1, 1)).toBe(true);
+    expect(resultadoDeRonda(0, 10, 10).desbloqueos.some((d) => d.premio)).toBe(false);
+    expect(disfracesDisponibles('basket', 1, 0).map((d) => d.id)).toEqual(['basquet']);
+  });
+
+  it('cada juego tiene un premio por cada una de las 3 primeras rondas especiales', () => {
+    for (const lista of Object.values(DISFRACES)) {
+      expect(lista.filter((d) => d.premio).map((d) => d.premio).sort()).toEqual([1, 2, 3]);
+    }
   });
 });

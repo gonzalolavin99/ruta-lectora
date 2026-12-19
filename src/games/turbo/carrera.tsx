@@ -6,7 +6,7 @@
 
 import type { ReactNode } from 'react';
 import { PASOS_META } from './avance';
-import { Personaje, colorRival } from './personajes';
+import { basePersonaje, Personaje, colorRival } from './personajes';
 
 export { PASOS_META };
 
@@ -61,7 +61,7 @@ export function Carrera({
   children: ReactNode; // la palabra o las opciones, en el cielo
 }) {
   return (
-    <div className={`carrera carrera-${personaje}${enMarcha ? ' en-marcha' : ''}${llegada === 'nino' ? ' celebrando' : ''}`}>
+    <div className={`carrera carrera-${basePersonaje(personaje).base}${enMarcha ? ' en-marcha' : ''}${llegada === 'nino' ? ' celebrando' : ''}`}>
       <div className="carrera-cielo">
         <span className="nube n1" aria-hidden />
         <span className="nube n2" aria-hidden />

@@ -16,7 +16,7 @@ import { DISFRACES, nivelDe, resultadoDeRonda, type ResultadoRonda } from '../..
 import { FAMILIA_FUENTE } from '../../ui/tema';
 import { PalabraColoreada } from '../../ui/PalabraColoreada';
 import { FinDeRonda, type PropsJuego } from '../comun/JuegoArcade';
-import { ControlVelocidad, SelectorDisfraz } from '../comun/ui';
+import { AvisoEspecial, ControlVelocidad, SelectorDisfraz } from '../comun/ui';
 import { VELOCIDAD_MAX, VELOCIDAD_MIN } from '../comun/velocidad';
 import { avanzar, ganador, PASOS_META, type Pasos } from './avance';
 import { Carrera, Podio } from './carrera';
@@ -59,6 +59,8 @@ export function Turbo(props: Props) {
   const [elegida, setElegida] = useState<string | null>(null);
   const [turbo, setTurbo] = useState(0); // cambia en cada acierto para repetir la animación
   const [resultado, setResultado] = useState<ResultadoRonda | null>(null);
+  const [especial, setEspecial] = useState(false);
+  const especialRef = useRef(false);
   const inicioRef = useRef(0);
   const [segundos, setSegundos] = useState(0);
   const puedeEscuchar = hayReconocimiento();
@@ -125,6 +127,9 @@ export function Turbo(props: Props) {
     setResultado(null);
     inicioRef.current = performance.now();
     setFase('mostrando');
+    // Si la ronda es especial se decide al empezarla (docs/14).
+    especialRef.current = props.rondaEspecial;
+    setEspecial(props.rondaEspecial);
   };
 
   // Modo escucha: cada palabra nueva parte sin sugerencia; se ignora lo oído en el primer instante
@@ -166,9 +171,9 @@ export function Turbo(props: Props) {
     if (ganador(pasosRef.current)) {
       setSegundos(Math.round((performance.now() - inicioRef.current) / 1000));
       const { bien, error } = conteoRef.current;
-      const r = resultadoDeRonda(props.estrellasSesion, bien, bien + error);
+      const r = resultadoDeRonda(props.estrellasSesion, bien, bien + error, props.especialesSesion, especialRef.current);
       setResultado(r);
-      props.alSumarEstrellas(r.estrellas);
+      props.alSumarEstrellas(r.estrellas, especialRef.current);
       props.alTerminarRonda({
         bien,
         total: bien + error,
@@ -249,7 +254,7 @@ export function Turbo(props: Props) {
   const enJuego = fase === 'mostrando' || fase === 'tapada' || fase === 'revision';
 
   return (
-    <div className="juego turbo">
+    <div className={(fase === 'modo' ? props.rondaEspecial : especial) ? 'juego turbo ronda-especial' : 'juego turbo'}>
       <header className="juego-barra">
         <button className="boton-icono" onClick={props.alSalir} aria-label="Salir">✕</button>
         <div className="consigna">
@@ -311,8 +316,9 @@ export function Turbo(props: Props) {
         {fase === 'modo' && (
           <div className="capa">
             <div className="tarjeta tarjeta-consigna">
+              {props.rondaEspecial && <AvisoEspecial />}
               <h2>¿Con quién corres?</h2>
-              <SelectorDisfraz disfraces={DISFRACES.turbo} nivel={nivelSesion} elegido={personaje} alElegir={props.alElegirDisfraz} />
+              <SelectorDisfraz disfraces={DISFRACES.turbo} nivel={nivelSesion} especiales={props.especialesSesion} elegido={personaje} alElegir={props.alElegirDisfraz} />
               <div className="fila">
                 <button className="boton boton-grande" onClick={() => empezar('voz')}>🗣️ Leo en voz alta</button>
                 <button className="boton boton-grande boton-secundario" onClick={() => empezar('elegir')}>👆 Elijo la palabra</button>

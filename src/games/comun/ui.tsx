@@ -1,7 +1,7 @@
 // Piezas de interfaz que comparten los juegos.
 
 import { PalabraColoreada } from '../../ui/PalabraColoreada';
-import type { Disfraz } from '../../sesion/progreso';
+import { disfrazDesbloqueado, type Disfraz } from '../../sesion/progreso';
 import { textoConsigna, type JuegoConConsigna, type Regla } from './reglas';
 import { VELOCIDAD_MAX, VELOCIDAD_MIN } from './velocidad';
 
@@ -47,34 +47,43 @@ export function ControlVelocidad({
   );
 }
 
-/** Fila de disfraces para elegir; los que faltan por desbloquear muestran el nivel. */
+/**
+ * Fila de disfraces para elegir; los que faltan por desbloquear muestran el nivel,
+ * y los de premio, que se ganan en una ronda especial (docs/14).
+ */
 export function SelectorDisfraz({
   disfraces,
   nivel,
+  especiales,
   elegido,
   alElegir,
 }: {
   disfraces: Disfraz[];
   nivel: number;
+  especiales: number;
   elegido: string;
   alElegir: (id: string) => void;
 }) {
+  // Primero los de nivel (en orden), después los premios.
+  const orden = [...disfraces].sort((a, b) => (a.premio ?? 0) - (b.premio ?? 0) || a.nivel - b.nivel);
   return (
     <div className="disfraces" role="radiogroup" aria-label="Elige tu personaje">
-      {disfraces.map((d) => {
-        const bloqueado = d.nivel > nivel;
+      {orden.map((d) => {
+        const bloqueado = !disfrazDesbloqueado(d, nivel, especiales);
+        const candado = d.premio ? '🎁' : '🔒';
+        const falta = d.premio ? 'Especial' : `Nivel ${d.nivel}`;
         return (
           <button
             key={d.id}
-            className={d.id === elegido ? 'disfraz elegido' : 'disfraz'}
+            className={`disfraz${d.id === elegido ? ' elegido' : ''}${d.premio ? ' premio' : ''}`}
             onClick={() => !bloqueado && alElegir(d.id)}
             disabled={bloqueado}
             role="radio"
             aria-checked={d.id === elegido}
-            aria-label={bloqueado ? `${d.nombre}, se desbloquea en el nivel ${d.nivel}` : d.nombre}
+            aria-label={bloqueado ? (d.premio ? `Premio de ronda especial` : `${d.nombre}, se desbloquea en el nivel ${d.nivel}`) : d.nombre}
           >
-            <span className="disfraz-emoji" aria-hidden>{bloqueado ? '🔒' : d.emoji}</span>
-            <span className="disfraz-nombre">{bloqueado ? `Nivel ${d.nivel}` : d.nombre}</span>
+            <span className="disfraz-emoji" aria-hidden>{bloqueado ? candado : d.emoji}</span>
+            <span className="disfraz-nombre">{bloqueado ? falta : d.nombre}</span>
           </button>
         );
       })}
@@ -134,5 +143,15 @@ export function IconoBurbuja() {
       <circle cx="20" cy="20" r="15" fill="#4CC9F0" fillOpacity=".5" stroke="currentColor" strokeWidth="2.5" />
       <path d="M11 17a9 9 0 0 1 6-6" fill="none" stroke="#FFFDF7" strokeWidth="3" strokeLinecap="round" />
     </svg>
+  );
+}
+
+/** Aviso en la tarjeta de inicio cuando la ronda es especial (docs/14). */
+export function AvisoEspecial() {
+  return (
+    <div className="aviso-especial" role="status">
+      <strong>✨ ¡Ronda especial! ✨</strong>
+      <span>Termínala y ganas un premio sorpresa 🎁</span>
+    </div>
   );
 }

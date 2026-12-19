@@ -14,7 +14,13 @@ export interface Disfraz {
   nombre: string;
   emoji: string;
   nivel: number; // nivel de la sesión en que se desbloquea
+  premio?: number; // si existe: se gana al superar esa cantidad de rondas especiales (no por nivel)
 }
+
+// Ronda especial (dic 2026, docs/14): al llegar al nivel 3, 6, 9… la ronda siguiente es
+// especial (se ve distinta y al terminarla gana un disfraz de premio). Mismas palabras y
+// misma velocidad: NO cambia la dificultad. [CONFIRMAR] con Fran.
+export const NIVELES_POR_ESPECIAL = 3;
 
 export const DISFRACES: Record<JuegoId, Disfraz[]> = {
   basket: [
@@ -22,16 +28,32 @@ export const DISFRACES: Record<JuegoId, Disfraz[]> = {
     { id: 'futbol', nombre: 'Fútbol', emoji: '⚽', nivel: 2 },
     { id: 'tenis', nombre: 'Tenis', emoji: '🎾', nivel: 3 },
     { id: 'dona', nombre: 'Dona', emoji: '🍩', nivel: 5 },
+    { id: 'voley', nombre: 'Vóleibol', emoji: '🏐', nivel: 4 },
+    { id: 'sandia', nombre: 'Sandía', emoji: '🍉', nivel: 6 },
+    { id: 'mundo', nombre: 'Mundo', emoji: '🌍', nivel: 8 },
+    { id: 'trofeo', nombre: 'Trofeo', emoji: '🏆', nivel: 1, premio: 1 },
+    { id: 'estrella', nombre: 'Estrella', emoji: '🌟', nivel: 1, premio: 2 },
+    { id: 'diamante', nombre: 'Diamante', emoji: '💎', nivel: 1, premio: 3 },
   ],
   crash: [
     { id: 'burbuja', nombre: 'Burbujas', emoji: '🫧', nivel: 1 },
     { id: 'globo', nombre: 'Globos', emoji: '🎈', nivel: 2 },
     { id: 'planeta', nombre: 'Planetas', emoji: '🪐', nivel: 4 },
+    { id: 'peces', nombre: 'Peces', emoji: '🐟', nivel: 3 },
+    { id: 'mariposas', nombre: 'Mariposas', emoji: '🦋', nivel: 5 },
+    { id: 'flores', nombre: 'Flores', emoji: '🌸', nivel: 7 },
+    { id: 'dulces', nombre: 'Dulces', emoji: '🍬', nivel: 1, premio: 1 },
+    { id: 'unicornios', nombre: 'Unicornios', emoji: '🦄', nivel: 1, premio: 2 },
+    { id: 'diamantes', nombre: 'Diamantes', emoji: '💎', nivel: 1, premio: 3 },
   ],
   turbo: [
     { id: 'auto', nombre: 'Auto', emoji: '🏎️', nivel: 1 },
     { id: 'delfin', nombre: 'Delfín', emoji: '🐬', nivel: 1 },
     { id: 'cohete', nombre: 'Cohete', emoji: '🚀', nivel: 3 },
+    // Premios: los mismos personajes, dorados (personajes.tsx).
+    { id: 'auto-oro', nombre: 'Auto de oro', emoji: '🏆', nivel: 1, premio: 1 },
+    { id: 'delfin-oro', nombre: 'Delfín de oro', emoji: '🥇', nivel: 1, premio: 2 },
+    { id: 'cohete-oro', nombre: 'Cohete de oro', emoji: '🌟', nivel: 1, premio: 3 },
   ],
   // Memoria: el dibujo del reverso de las cartas.
   memoria: [
@@ -39,6 +61,12 @@ export const DISFRACES: Record<JuegoId, Disfraz[]> = {
     { id: 'gatos', nombre: 'Gatos', emoji: '🐱', nivel: 2 },
     { id: 'dinos', nombre: 'Dinos', emoji: '🦖', nivel: 3 },
     { id: 'marcianos', nombre: 'Marcianos', emoji: '👾', nivel: 4 },
+    { id: 'perros', nombre: 'Perros', emoji: '🐶', nivel: 5 },
+    { id: 'autos', nombre: 'Autos', emoji: '🚗', nivel: 6 },
+    { id: 'pizzas', nombre: 'Pizzas', emoji: '🍕', nivel: 7 },
+    { id: 'cartas-unicornio', nombre: 'Unicornios', emoji: '🦄', nivel: 1, premio: 1 },
+    { id: 'trofeos', nombre: 'Trofeos', emoji: '🏆', nivel: 1, premio: 2 },
+    { id: 'cartas-diamante', nombre: 'Diamantes', emoji: '💎', nivel: 1, premio: 3 },
   ],
 };
 
@@ -62,6 +90,7 @@ export const MEDALLAS: Medalla[] = [
   { id: 'fanatico', nombre: 'Fanático', emoji: '❤️', descripcion: '3 rondas del mismo juego' },
   { id: 'incansable', nombre: 'Incansable', emoji: '💪', descripcion: 'Jugó 8 rondas' },
   { id: 'con-estilo', nombre: 'Con estilo', emoji: '🎭', descripcion: 'Se puso un disfraz nuevo' },
+  { id: 'desafio', nombre: 'Desafío', emoji: '🎁', descripcion: 'Superó una ronda especial' },
 ];
 
 /** Progreso de la sesión con un niño: se reinicia al volver a elegir curso. */
@@ -74,6 +103,7 @@ export interface ProgresoSesion {
   racha: number; // rondas seguidas con 3 estrellas
   listasLeidas: number;
   medallas: string[]; // ids, en el orden en que se ganaron
+  especiales: number; // rondas especiales superadas (docs/14)
 }
 
 const DISFRACES_INICIALES: Record<JuegoId, string> = { basket: 'basquet', crash: 'burbuja', turbo: 'auto', memoria: 'estrellas' };
@@ -88,6 +118,7 @@ export function progresoInicial(): ProgresoSesion {
     racha: 0,
     listasLeidas: 0,
     medallas: [],
+    especiales: 0,
   };
 }
 
@@ -107,13 +138,25 @@ function conMedallas(p: ProgresoSesion): ProgresoSesion {
   ganar('fanatico', rondas.some((n) => n >= 3));
   ganar('incansable', rondas.reduce((a, n) => a + n, 0) >= 8);
   ganar('con-estilo', p.cambioDisfraz);
+  ganar('desafio', p.especiales >= 1);
   return nuevas.length ? { ...p, medallas: [...p.medallas, ...nuevas] } : p;
 }
 
-/** Al terminar una ronda de cualquier juego. */
-export function registrarRonda(p: ProgresoSesion, juego: JuegoId, estrellas: number): ProgresoSesion {
+/** Rondas especiales ganadas por nivel: una al llegar al nivel 3, otra al 6, etc. */
+export function especialesPorNivel(estrellas: number): number {
+  return Math.floor(nivelDe(estrellas) / NIVELES_POR_ESPECIAL);
+}
+
+/** ¿La próxima ronda es especial? (llegó a un nivel múltiplo de 3 y aún no la juega) */
+export function hayRondaEspecial(p: Pick<ProgresoSesion, 'estrellas' | 'especiales'>): boolean {
+  return especialesPorNivel(p.estrellas) > p.especiales;
+}
+
+/** Al terminar una ronda de cualquier juego. `especial`: la ronda empezó como especial. */
+export function registrarRonda(p: ProgresoSesion, juego: JuegoId, estrellas: number, especial = false): ProgresoSesion {
   return conMedallas({
     ...p,
+    especiales: especial && hayRondaEspecial(p) ? p.especiales + 1 : p.especiales,
     estrellas: p.estrellas + estrellas,
     juegosJugados: p.juegosJugados.includes(juego) ? p.juegosJugados : [...p.juegosJugados, juego],
     rondasPorJuego: { ...p.rondasPorJuego, [juego]: p.rondasPorJuego[juego] + 1 },
@@ -147,23 +190,37 @@ export function nivelDe(estrellas: number): number {
   return Math.floor(estrellas / ESTRELLAS_POR_NIVEL) + 1;
 }
 
-export function disfracesDisponibles(juego: JuegoId, nivel: number): Disfraz[] {
-  return DISFRACES[juego].filter((d) => d.nivel <= nivel);
+/** ¿Se puede usar? Los de nivel, al llegar al nivel; los de premio, al superar las rondas especiales. */
+export function disfrazDesbloqueado(d: Disfraz, nivel: number, especiales: number): boolean {
+  return d.premio ? especiales >= d.premio : d.nivel <= nivel;
+}
+
+export function disfracesDisponibles(juego: JuegoId, nivel: number, especiales = 0): Disfraz[] {
+  return DISFRACES[juego].filter((d) => disfrazDesbloqueado(d, nivel, especiales));
 }
 
 export interface ResultadoRonda {
   estrellas: 1 | 2 | 3;
   nivelAntes: number;
   nivel: number;
-  desbloqueos: Disfraz[]; // de todos los juegos
+  desbloqueos: Disfraz[]; // de todos los juegos (por nivel)
+  especial: boolean; // fue una ronda especial
+  premios: Disfraz[]; // disfraces ganados al superar la ronda especial (uno por juego)
+  proximaEspecial: boolean; // con esta ronda llegó a un nivel con ronda especial
 }
 
-export function resultadoDeRonda(estrellasSesion: number, correctas: number, total: number): ResultadoRonda {
+/**
+ * `especiales`: rondas especiales superadas antes de esta. `especial`: la ronda empezó como especial.
+ * Una ronda especial siempre se supera (al menos 1 estrella), para que nunca sea un castigo.
+ */
+export function resultadoDeRonda(estrellasSesion: number, correctas: number, total: number, especiales = 0, especial = false): ResultadoRonda {
   const estrellas = estrellasDeRonda(correctas, total);
   const nivelAntes = nivelDe(estrellasSesion);
   const nivel = nivelDe(estrellasSesion + estrellas);
-  const desbloqueos = Object.values(DISFRACES)
-    .flat()
-    .filter((d) => d.nivel > nivelAntes && d.nivel <= nivel);
-  return { estrellas, nivelAntes, nivel, desbloqueos };
+  const todos = Object.values(DISFRACES).flat();
+  const desbloqueos = todos.filter((d) => !d.premio && d.nivel > nivelAntes && d.nivel <= nivel);
+  const vale = especial && hayRondaEspecial({ estrellas: estrellasSesion, especiales });
+  const premios = vale ? todos.filter((d) => d.premio === especiales + 1) : [];
+  const despues = { estrellas: estrellasSesion + estrellas, especiales: vale ? especiales + 1 : especiales };
+  return { estrellas, nivelAntes, nivel, desbloqueos, especial: vale, premios, proximaEspecial: hayRondaEspecial(despues) };
 }

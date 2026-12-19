@@ -12,7 +12,7 @@ import { DISFRACES, nivelDe, resultadoDeRonda, type ResultadoRonda } from '../..
 import { FAMILIA_FUENTE } from '../../ui/tema';
 import { PalabraColoreada } from '../../ui/PalabraColoreada';
 import { FinDeRonda, type PropsJuego } from '../comun/JuegoArcade';
-import { ControlVelocidad, SelectorDisfraz } from '../comun/ui';
+import { AvisoEspecial, ControlVelocidad, SelectorDisfraz } from '../comun/ui';
 import {
   CANTIDAD_MAX,
   CANTIDAD_MIN,
@@ -42,6 +42,8 @@ export function Memoria(props: Props) {
   const aciertosRef = useRef(0);
   const erroresRef = useRef<string[]>([]); // palabra que tocaba cuando se equivocó (historial, docs/13)
   const [resultado, setResultado] = useState<ResultadoRonda | null>(null);
+  const [especial, setEspecial] = useState(false);
+  const especialRef = useRef(false);
 
   const familia = FAMILIA_FUENTE[fuente];
   const reverso = DISFRACES.memoria.find((d) => d.id === props.disfraz)?.emoji ?? '⭐';
@@ -72,6 +74,9 @@ export function Memoria(props: Props) {
     erroresRef.current = [];
     setResultado(null);
     nuevoIntento();
+    // Si la ronda es especial se decide al empezarla (docs/14).
+    especialRef.current = props.rondaEspecial;
+    setEspecial(props.rondaEspecial);
   };
 
   // Mirar las palabras un rato y después taparlas.
@@ -100,9 +105,9 @@ export function Memoria(props: Props) {
       setTimeout(
         () => {
           if (numero + 1 >= INTENTOS_POR_RONDA) {
-            const r = resultadoDeRonda(props.estrellasSesion, aciertosRef.current, INTENTOS_POR_RONDA);
+            const r = resultadoDeRonda(props.estrellasSesion, aciertosRef.current, INTENTOS_POR_RONDA, props.especialesSesion, especialRef.current);
             setResultado(r);
-            props.alSumarEstrellas(r.estrellas);
+            props.alSumarEstrellas(r.estrellas, especialRef.current);
             props.alTerminarRonda({
               bien: aciertosRef.current,
               total: INTENTOS_POR_RONDA,
@@ -149,7 +154,7 @@ export function Memoria(props: Props) {
   const mostrarOrden = fase === 'revision' && error !== null;
 
   return (
-    <div className="juego memoria">
+    <div className={(fase === 'inicio' ? props.rondaEspecial : especial) ? 'juego memoria ronda-especial' : 'juego memoria'}>
       <header className="juego-barra">
         <button className="boton-icono" onClick={props.alSalir} aria-label="Salir">✕</button>
         <div className="consigna">
@@ -223,9 +228,10 @@ export function Memoria(props: Props) {
         {fase === 'inicio' && (
           <div className="capa">
             <div className="tarjeta tarjeta-consigna">
+              {props.rondaEspecial && <AvisoEspecial />}
               <h2>Memoria 🧠</h2>
               <p className="pista-arrastrar">Mira las palabras, recuerda el orden y búscalas.</p>
-              <SelectorDisfraz disfraces={DISFRACES.memoria} nivel={nivelSesion} elegido={props.disfraz} alElegir={props.alElegirDisfraz} />
+              <SelectorDisfraz disfraces={DISFRACES.memoria} nivel={nivelSesion} especiales={props.especialesSesion} elegido={props.disfraz} alElegir={props.alElegirDisfraz} />
               <button className="boton boton-grande" onClick={empezar}>¡Vamos!</button>
             </div>
           </div>

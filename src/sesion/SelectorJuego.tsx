@@ -2,6 +2,7 @@ import { ESTRELLAS_POR_NIVEL, MEDALLAS, nivelDe } from './progreso';
 
 interface Props {
   estrellas: number;
+  rondaEspecial: boolean; // docs/14
   medallas: string[];
   alElegir: (juego: Juego) => void;
   alVolver: () => void;
@@ -17,7 +18,7 @@ const JUEGOS: { id: Juego; nombre: string; icono: string; como: string }[] = [
 ];
 
 // Después de leer las palabras, el niño elige su premio.
-export function SelectorJuego({ estrellas, medallas, alElegir, alVolver }: Props) {
+export function SelectorJuego({ estrellas, rondaEspecial, medallas, alElegir, alVolver }: Props) {
   const nivel = nivelDe(estrellas);
   const enEsteNivel = estrellas % ESTRELLAS_POR_NIVEL;
   return (
@@ -35,6 +36,7 @@ export function SelectorJuego({ estrellas, medallas, alElegir, alVolver }: Props
       </header>
       <main className="centrada">
         <h1 className="titulo-grande">¿A qué jugamos?</h1>
+        {rondaEspecial && <p className="aviso-especial-selector">✨ ¡Toca una ronda especial! Elige un juego y gana un premio 🎁</p>}
         <div className="juegos">
           {JUEGOS.map((j, i) => (
             <button key={j.id} className="tarjeta-juego" style={{ rotate: `${(i % 2 ? 1 : -1) * 2}deg` }} onClick={() => alElegir(j.id)}>

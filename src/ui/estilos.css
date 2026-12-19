@@ -704,3 +704,49 @@ button:disabled { opacity: .4; cursor: default; }
 .ajustes .historial small { margin-top: 0; font-size: 14px; }
 .historial-palabras { margin: 2px 0 0; font-weight: 700; }
 .historial-consigna { opacity: .7; }
+
+/* ---------- ronda especial (docs/14): solo cambia lo visual ---------- */
+
+.disfraces { gap: 8px; }
+.disfraz { width: 84px; height: 84px; }
+.disfraz-emoji { font-size: 36px; }
+.disfraz.premio:not(:disabled) { background: #FFE9A8; }
+.disfraz.premio.elegido { background: #FFC93C; }
+
+.aviso-especial {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 22px; border: var(--borde); border-radius: 20px;
+  background: linear-gradient(90deg, #FFE9A8, #FFC93C, #FFE9A8); color: var(--ink);
+  font-weight: 700; rotate: -1.5deg; box-shadow: var(--sombra-chica);
+  animation: brillo-especial 1.6s ease-in-out infinite;
+}
+.aviso-especial strong { font-family: var(--fuente-titulo); font-size: 28px; }
+.aviso-especial-selector {
+  margin: 0; padding: 8px 22px; border: var(--borde); border-radius: 999px;
+  background: #FFE9A8; font-weight: 700; font-size: 20px; box-shadow: var(--sombra-chica);
+  animation: brillo-especial 1.6s ease-in-out infinite;
+}
+@keyframes brillo-especial { 50% { transform: scale(1.04); } }
+
+.ronda-especial .juego-area,
+.ronda-especial .carrera,
+.ronda-especial .memoria-escena,
+.ronda-especial .turbo-escena { position: relative; }
+.ronda-especial .juego-area, .ronda-especial .turbo-escena, .ronda-especial .memoria-escena { outline: 8px solid #FFC93C; outline-offset: -8px; }
+.ronda-especial .juego-barra { background: linear-gradient(90deg, #FFE9A8, #FFF6D6, #FFE9A8); }
+/* Destellos encima del juego, sin tapar los toques. */
+.ronda-especial .juego-area::after,
+.ronda-especial .memoria-escena::after,
+.ronda-especial .turbo-escena::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background-image:
+    radial-gradient(circle, #FFC93C 0 4px, transparent 5px),
+    radial-gradient(circle, #FF6FB5 0 3px, transparent 4px),
+    radial-gradient(circle, #4CC9F0 0 3px, transparent 4px);
+  background-size: 180px 160px, 230px 210px, 270px 190px;
+  background-position: 20px 30px, 120px 90px, 60px 140px;
+  animation: destellos 2.4s ease-in-out infinite;
+  opacity: .8;
+}
+@keyframes destellos { 50% { opacity: .35; } }
+.premio-especial { background: #FFC93C; rotate: 2deg; }

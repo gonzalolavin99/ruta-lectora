@@ -2,14 +2,26 @@
 // Miran hacia la derecha, que es hacia donde avanza la carrera.
 // `color` permite pintar distinto al rival.
 
+// Los premios de la ronda especial ("auto-oro", "delfin-oro"…) son el mismo personaje en dorado.
+const ORO = '#FFC93C';
+
+/** Personaje base y si es la versión dorada: "delfin-oro" → delfin, dorado. */
+export function basePersonaje(id: string): { base: string; oro: boolean } {
+  const oro = id.endsWith('-oro');
+  return { base: oro ? id.slice(0, -4) : id, oro };
+}
+
 export function Personaje({ id, color }: { id: string; color?: string }) {
-  if (id === 'delfin') return <Delfin color={color ?? '#6CC4F0'} />;
-  if (id === 'cohete') return <Cohete color={color ?? 'var(--accent)'} />;
-  return <Auto color={color ?? 'var(--accent)'} />;
+  const { base, oro } = basePersonaje(id);
+  const propio = oro ? ORO : undefined;
+  if (base === 'delfin') return <Delfin color={color ?? propio ?? '#6CC4F0'} />;
+  if (base === 'cohete') return <Cohete color={color ?? propio ?? 'var(--accent)'} />;
+  return <Auto color={color ?? propio ?? 'var(--accent)'} />;
 }
 
 /** Color del rival según el personaje del niño. */
 export function colorRival(id: string): string {
+  id = basePersonaje(id).base;
   if (id === 'delfin') return '#B9A8FF';
   if (id === 'cohete') return '#4CC9F0';
   return '#4CC9F0';
