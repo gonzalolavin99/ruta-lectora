@@ -44,7 +44,8 @@ Comunes:
   volver al inicio; con perfil siguen.
 - **Perfil por niño opcional** (docs/11): en el inicio, "¿Quién juega?" con apodo/iniciales + animalito + curso.
   Guarda por niño nivel, estrellas, disfraces, medallas, velocidades por juego, última lista y resultado de
-  Ubicar nivel con su detalle, visible en Ajustes (tabla `ninos`, `src/data/ninos.ts`). Se administran en Ajustes (cambiar curso, borrar). Sin perfil,
+  Ubicar nivel con su detalle, visible en Ajustes (tabla `ninos`, `src/data/ninos.ts`). **Historial de aciertos**
+  (docs/13): cada ronda con perfil se guarda (tabla `historial`, `src/data/historial.ts`) y se ve en Ajustes → 📈. Se administran en Ajustes (cambiar curso, borrar). Sin perfil,
   todo funciona como antes. Todo en IndexedDB del aparato; sin servidor de datos.
 - Sonidos (swish, pop) generados con Web Audio: sin archivos ni copyright.
 - Ajustes: letra Andika/OpenDyslexic, colores p/b/d, sonido, versión y botón **"Actualizar la app"**.
@@ -59,7 +60,7 @@ src/games/comun/   Reglas/consignas, velocidades, JuegoArcade (pantalla de Baske
 src/games/basket|crash/  Escenas Phaser       src/games/turbo|memoria/  React
 src/sesion/        Selectores, presentación, Sesion, progreso (niveles, disfraces, medallas)
 src/panel/Ajustes.tsx    src/data/ (db.ts IndexedDB, actualizacion.ts PWA)    src/ui/ (tema, estilos.css, letras)
-docs/              Un documento por entrega (01 diseño … 12 modo escucha)
+docs/              Un documento por entrega (01 diseño … 13 historial de aciertos)
 ```
 
 Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `iniciar.cmd`):
@@ -95,4 +96,5 @@ Comandos (Windows, PowerShell bloquea `npm`: usar `npm.cmd`, o doble clic en `in
   solo palabras reales; probar con niños reales).
 - Ideas no elegidas aún (docs/04): más disfraces, ronda especial cada 3 niveles, escenarios por curso
   ("mundos"), juego "Detective" (oración → dibujo, requiere pictogramas ARASAAC).
-- Métricas e informes PDF: ahora hay perfiles (docs/11) pero no historial de aciertos; redefinir con Fran si los quiere.
+- Historial de aciertos por niño hecho (docs/13, Ajustes → 📈 Historial). Falta que Fran diga si le sirve y si quiere
+  informe PDF (siguiente paso posible: botón Imprimir/PDF con el imprimir de Safari).
