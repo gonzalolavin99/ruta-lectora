@@ -9,7 +9,7 @@
     { "id": "luna", "curso": 1, "palabras": { "luna": 2933, "cuna": 5980, "pluma": 5545, "lupa": 9927 } },
     { "id": "nido", "curso": 1, "palabras": { "nido": 7173, "dado": 2731, "dedo": 3298, "codo": 2707 } },
     { "id": "pera", "curso": 1, "palabras": { "pera": 2561, "perro": 2517, "perla": 36947, "pelota": 3241 } },
-    { "id": "bota", "curso": 1, "palabras": { "bota": 5401, "gota": 8592, "foto": 7107, "moto": 2480 } },
+    { "id": "bota", "curso": 1, "palabras": { "bota": 8299, "gota": 8592, "foto": 7107, "moto": 2480 } },
     { "id": "rana", "curso": 1, "palabras": { "rana": 2543, "rata": 2821, "ramo": 7804, "rama": 7224 } },
     { "id": "plancha", "curso": 3, "palabras": { "plátano": 2530, "plancha": 2528, "planta": 3143, "planeta": 2829 } },
     { "id": "bruja", "curso": 3, "palabras": { "bruja": 5404, "brocha": 2670, "brazo": 2669, "brújula": 8045 } },
